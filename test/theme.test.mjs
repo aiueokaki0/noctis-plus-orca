@@ -38,8 +38,8 @@ for (const { id, path } of variants) {
       background: 'editor.background', foreground: 'editor.foreground',
       'editor-surface': 'editor.background', sidebar: 'sideBar.background',
       'tab-active': id === 'lilac' ? 'list.hoverBackground' : 'editorGroupHeader.tabsBackground',
-      'tab-inactive': 'tab.activeBackground',
-      'tab-bar': 'tab.activeBackground', card: 'editorGroupHeader.tabsBackground',
+      'tab-inactive': 'sideBar.background',
+      'tab-bar': 'sideBar.background', card: 'editorGroupHeader.tabsBackground',
       'editor-selection': 'editor.selectionBackground'
     })) assert.equal(t['--' + token], palette.colors[original])
     for (const [token, color] of Object.entries(config)) {
@@ -77,7 +77,7 @@ for (const { id, path } of variants) {
     assert.equal(t['--worktree-sidebar-accent'], undefined)
     if (id === 'lilac') {
       assert.equal(t['--tab-active'], '#d2ccff')
-      assert.equal(t['--tab-bar'], '#f2f1f8')
+      assert.equal(t['--tab-bar'], '#edecf8')
     }
     assert.ok(contrast(t['--foreground'], t['--popover']) >= 4.5)
     assert.equal(t['--popover-foreground'], ink)
@@ -91,6 +91,8 @@ for (const { id, path } of variants) {
   })
 
   test(id + ': neutral tab titles remain legible when selected, inactive or hovered', () => {
+    assert.equal(t['--tab-bar'], t['--sidebar'])
+    assert.equal(t['--tab-inactive'], t['--sidebar'])
     const active = t['--tab-active-foreground'], inactive = t['--tab-inactive-foreground']
     assert.equal(active, '#26282b')
     assert.equal(inactive, '#4b4e53')

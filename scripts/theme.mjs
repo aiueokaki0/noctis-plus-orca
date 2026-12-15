@@ -122,7 +122,6 @@ export function makeTheme(palette, config) {
   const { base, colors: c } = palette
   const bg = c['editor.background'], fg = c['editor.foreground']
   const sidebar = c['sideBar.background'], bar = c['editorGroupHeader.tabsBackground']
-  const strip = c['tab.activeBackground']
   const lilac = palette.name === 'Noctis Lilac'
   const popover = lilac ? '#e7e5f5' : c['menu.background']
   const accent = lilac ? '#e4e0fd' : c['list.hoverBackground']
@@ -152,12 +151,12 @@ export function makeTheme(palette, config) {
     '--worktree-sidebar-foreground': navigationInk,
     '--host-badge': c['badge.background'],
     '--host-badge-foreground': readable(c['badge.foreground'], [c['badge.background']]),
-    '--tab-bar': strip,
+    '--tab-bar': sidebar,
     // Lilac reserves its stronger purple for the selected top tab. The Bot
     // sidebar and Settings both inherit the lighter menu accent.
     '--tab-active': lilac ? c['list.hoverBackground'] : bar,
     '--tab-active-foreground': '#26282b',
-    '--tab-inactive': strip,
+    '--tab-inactive': sidebar,
     '--tab-inactive-foreground': '#4b4e53',
     '--split-divider': c['editorGroup.border'],
     '--diff-added': c['gitDecoration.addedResourceForeground'],
