@@ -1,0 +1,14 @@
+{
+  "light": {
+    "user-message": "#DCD9FC",
+    "bold-foreground": null,
+    "muted-foreground": null,
+    "inline-code": null,
+    "inline-code-foreground": null,
+    "inline-code-border": null,
+    "code-block": null,
+    "selection": null,
+    "selection-foreground": null
+  },
+  "overrides": {}
+}

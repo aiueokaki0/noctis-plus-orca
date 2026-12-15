@@ -1,0 +1,70 @@
+{
+  "manifestVersion": 2,
+  "id": "noctis-plus-orca",
+  "name": "Noctis Plus for Orca",
+  "version": "0.1.0",
+  "description": "Ten light themes from Noctis and Noctis Light Plus with configurable chat colors.",
+  "author": {
+    "name": "aiueokaki0",
+    "url": "https://github.com/aiueokaki0"
+  },
+  "license": "MIT",
+  "engines": {
+    "orca": ">=1.4.310"
+  },
+  "execution": "data",
+  "contributes": {
+    "themes": [
+      {
+        "id": "lilac",
+        "title": "Noctis Plus Lilac",
+        "path": "themes/lilac.json"
+      },
+      {
+        "id": "lux",
+        "title": "Noctis Plus Lux",
+        "path": "themes/lux.json"
+      },
+      {
+        "id": "hibernus",
+        "title": "Noctis Plus Hibernus",
+        "path": "themes/hibernus.json"
+      },
+      {
+        "id": "rose",
+        "title": "Noctis Plus Rose",
+        "path": "themes/rose.json"
+      },
+      {
+        "id": "verdant",
+        "title": "Noctis Plus Verdant",
+        "path": "themes/verdant.json"
+      },
+      {
+        "id": "amber",
+        "title": "Noctis Plus Amber",
+        "path": "themes/amber.json"
+      },
+      {
+        "id": "slate",
+        "title": "Noctis Plus Slate",
+        "path": "themes/slate.json"
+      },
+      {
+        "id": "coral",
+        "title": "Noctis Plus Coral",
+        "path": "themes/coral.json"
+      },
+      {
+        "id": "teal",
+        "title": "Noctis Plus Teal",
+        "path": "themes/teal.json"
+      },
+      {
+        "id": "copper",
+        "title": "Noctis Plus Copper",
+        "path": "themes/copper.json"
+      }
+    ]
+  }
+}
