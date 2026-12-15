@@ -11,7 +11,7 @@ test('every app palette has exactly one matching terminal theme', () => {
   assert.deepEqual(terminalThemes, themes.map(({ id, title }) =>
     ({ id, title, path: 'terminal/' + id + '.json' })))
   assert.equal(new Set(terminalThemes.map(t => t.title)).size, 18)
-  assert.equal(terminalThemes.find(t => t.id === 'noctis').title, 'Noctis Plus')
+  assert.equal(terminalThemes.find(t => t.id === 'noctis').title, 'Noctis+')
 })
 
 for (const { id, path } of terminalThemes) {

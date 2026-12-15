@@ -1,12 +1,12 @@
 {
   "manifestVersion": 2,
   "id": "noctis-plus-orca",
-  "name": "Noctis Plus for Orca",
-  "version": "1.0.1",
-  "description": "Ten light and eight dark themes for Orca, each with a matching terminal theme.",
+  "name": "Noctis+ for Orca",
+  "version": "1.0.2",
+  "description": "Noctis+ brings 10 light and 8 dark themes to Orca, each with a matching terminal theme.",
   "cover": {
     "path": "images/noctis-plus-light-cover.jpg",
-    "alt": "Illustrated editor windows showing the Teal, Rose, Amber, Verdant, Slate, Coral, and Copper themes in Noctis Plus for Orca."
+    "alt": "Noctis+ for Orca wordmark alongside illustrated editor windows in Teal, Rose, Amber, Verdant, Slate, Coral, and Copper."
   },
   "author": {
     "name": "aiueokaki0",
@@ -22,184 +22,184 @@
     "themes": [
       {
         "id": "lilac",
-        "title": "Noctis Plus Lilac",
+        "title": "Noctis+ Lilac",
         "path": "themes/lilac.json"
       },
       {
         "id": "lux",
-        "title": "Noctis Plus Lux",
+        "title": "Noctis+ Lux",
         "path": "themes/lux.json"
       },
       {
         "id": "hibernus",
-        "title": "Noctis Plus Hibernus",
+        "title": "Noctis+ Hibernus",
         "path": "themes/hibernus.json"
       },
       {
         "id": "rose",
-        "title": "Noctis Plus Rose",
+        "title": "Noctis+ Rose",
         "path": "themes/rose.json"
       },
       {
         "id": "verdant",
-        "title": "Noctis Plus Verdant",
+        "title": "Noctis+ Verdant",
         "path": "themes/verdant.json"
       },
       {
         "id": "amber",
-        "title": "Noctis Plus Amber",
+        "title": "Noctis+ Amber",
         "path": "themes/amber.json"
       },
       {
         "id": "slate",
-        "title": "Noctis Plus Slate",
+        "title": "Noctis+ Slate",
         "path": "themes/slate.json"
       },
       {
         "id": "coral",
-        "title": "Noctis Plus Coral",
+        "title": "Noctis+ Coral",
         "path": "themes/coral.json"
       },
       {
         "id": "teal",
-        "title": "Noctis Plus Teal",
+        "title": "Noctis+ Teal",
         "path": "themes/teal.json"
       },
       {
         "id": "copper",
-        "title": "Noctis Plus Copper",
+        "title": "Noctis+ Copper",
         "path": "themes/copper.json"
       },
       {
         "id": "noctis",
-        "title": "Noctis Plus",
+        "title": "Noctis+",
         "path": "themes/noctis.json"
       },
       {
         "id": "azureus",
-        "title": "Noctis Plus Azureus",
+        "title": "Noctis+ Azureus",
         "path": "themes/azureus.json"
       },
       {
         "id": "bordo",
-        "title": "Noctis Plus Bordo",
+        "title": "Noctis+ Bordo",
         "path": "themes/bordo.json"
       },
       {
         "id": "obscuro",
-        "title": "Noctis Plus Obscuro",
+        "title": "Noctis+ Obscuro",
         "path": "themes/obscuro.json"
       },
       {
         "id": "sereno",
-        "title": "Noctis Plus Sereno",
+        "title": "Noctis+ Sereno",
         "path": "themes/sereno.json"
       },
       {
         "id": "uva",
-        "title": "Noctis Plus Uva",
+        "title": "Noctis+ Uva",
         "path": "themes/uva.json"
       },
       {
         "id": "viola",
-        "title": "Noctis Plus Viola",
+        "title": "Noctis+ Viola",
         "path": "themes/viola.json"
       },
       {
         "id": "minimus",
-        "title": "Noctis Plus Minimus",
+        "title": "Noctis+ Minimus",
         "path": "themes/minimus.json"
       }
     ],
     "terminalThemes": [
       {
         "id": "lilac",
-        "title": "Noctis Plus Lilac",
+        "title": "Noctis+ Lilac",
         "path": "terminal/lilac.json"
       },
       {
         "id": "lux",
-        "title": "Noctis Plus Lux",
+        "title": "Noctis+ Lux",
         "path": "terminal/lux.json"
       },
       {
         "id": "hibernus",
-        "title": "Noctis Plus Hibernus",
+        "title": "Noctis+ Hibernus",
         "path": "terminal/hibernus.json"
       },
       {
         "id": "rose",
-        "title": "Noctis Plus Rose",
+        "title": "Noctis+ Rose",
         "path": "terminal/rose.json"
       },
       {
         "id": "verdant",
-        "title": "Noctis Plus Verdant",
+        "title": "Noctis+ Verdant",
         "path": "terminal/verdant.json"
       },
       {
         "id": "amber",
-        "title": "Noctis Plus Amber",
+        "title": "Noctis+ Amber",
         "path": "terminal/amber.json"
       },
       {
         "id": "slate",
-        "title": "Noctis Plus Slate",
+        "title": "Noctis+ Slate",
         "path": "terminal/slate.json"
       },
       {
         "id": "coral",
-        "title": "Noctis Plus Coral",
+        "title": "Noctis+ Coral",
         "path": "terminal/coral.json"
       },
       {
         "id": "teal",
-        "title": "Noctis Plus Teal",
+        "title": "Noctis+ Teal",
         "path": "terminal/teal.json"
       },
       {
         "id": "copper",
-        "title": "Noctis Plus Copper",
+        "title": "Noctis+ Copper",
         "path": "terminal/copper.json"
       },
       {
         "id": "noctis",
-        "title": "Noctis Plus",
+        "title": "Noctis+",
         "path": "terminal/noctis.json"
       },
       {
         "id": "azureus",
-        "title": "Noctis Plus Azureus",
+        "title": "Noctis+ Azureus",
         "path": "terminal/azureus.json"
       },
       {
         "id": "bordo",
-        "title": "Noctis Plus Bordo",
+        "title": "Noctis+ Bordo",
         "path": "terminal/bordo.json"
       },
       {
         "id": "obscuro",
-        "title": "Noctis Plus Obscuro",
+        "title": "Noctis+ Obscuro",
         "path": "terminal/obscuro.json"
       },
       {
         "id": "sereno",
-        "title": "Noctis Plus Sereno",
+        "title": "Noctis+ Sereno",
         "path": "terminal/sereno.json"
       },
       {
         "id": "uva",
-        "title": "Noctis Plus Uva",
+        "title": "Noctis+ Uva",
         "path": "terminal/uva.json"
       },
       {
         "id": "viola",
-        "title": "Noctis Plus Viola",
+        "title": "Noctis+ Viola",
         "path": "terminal/viola.json"
       },
       {
         "id": "minimus",
-        "title": "Noctis Plus Minimus",
+        "title": "Noctis+ Minimus",
         "path": "terminal/minimus.json"
       }
     ]

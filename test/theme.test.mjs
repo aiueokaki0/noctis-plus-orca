@@ -24,6 +24,15 @@ test('plugin and development package have the same release metadata', () => {
   assert.equal(manifest.repository, 'https://github.com/aiueokaki0/noctis-plus-orca')
 })
 
+test('Noctis+ display names preserve the variant names and omit the suffix for the base theme', () => {
+  assert.equal(manifest.name, 'Noctis+ for Orca')
+  assert.ok(manifest.cover.alt.includes(manifest.name))
+  for (const { id, title } of variants) {
+    const suffix = id === 'noctis' ? '' : ' ' + id[0].toUpperCase() + id.slice(1)
+    assert.equal(title, 'Noctis+' + suffix, id)
+  }
+})
+
 test('content only, with ten light themes and the eight original Noctis dark themes', () => {
   assert.equal(manifest.execution, 'data')
   assert.deepEqual(Object.keys(manifest.contributes), ['themes', 'terminalThemes'])
@@ -192,7 +201,7 @@ test('light outgoing bubbles reuse lighter palette colors distinct from the canv
   assert.equal(colors.size, 10)
 })
 
-test('lighter bubbles retain the original Plus link inks', () => {
+test('lighter bubbles retain the original Noctis+ link colors', () => {
   for (const [id, ink] of Object.entries({ rose: '#a74267', verdant: '#337257', teal: '#226f69' })) {
     assert.equal(read('themes/' + id + '.json').tokens['--text-link'], ink)
   }

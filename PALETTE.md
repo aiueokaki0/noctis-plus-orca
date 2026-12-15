@@ -27,7 +27,7 @@
 | gitDecoration.*ResourceForeground | --git-decoration-*, --diff-added, --diff-removed | 追加 #009456、削除 #ff4000 |
 | diffEditor.*TextBackground | --diff-added-emphasis, --diff-removed-emphasis | #14b83230, #BB1F0522 |
 | Noctis for Orca または textLink.foreground | --text-link | #007989 |
-| Plus Lilac の --accent | --chat-user-message | #E4E0FD |
+| Noctis+ Lilac の --accent | --chat-user-message | #E4E0FD |
 | descriptionForeground | --chat-muted-foreground | #908ea4 → #6c6a7b |
 | tab.inactiveBackground, tab.border | --chat-inline-code, --chat-inline-code-border | #e2dff6, #b5adeb |
 | Orca のコード文字色から調整 | --chat-inline-code-foreground | #2f2480 |
@@ -53,7 +53,7 @@ Orca 1.4.310 でアプリの配色に合わせた通常のチャットを想定�
 | Teal | #CFEEEA | #226f69 | #226862 | #406c68 | #83c1be |
 | Copper | #F1DFCF | #7c5941 | #72543f | #6e5d53 | #c2a893 |
 
-0.2.7 では各パレットから 0.2.6 の送信背景より一段明るい色を選び、[chat.json](chat.json) に値を転記しました。Lilac は Plus の `--accent`、Lux は `panel.background`、Hibernus は `editor.snippetTabstopHighlightBorder`、Coral と Copper は `editorSuggestWidget.selectedBackground`、残る5色は `list.hoverBackground` が出典です。送信背景と会話面の明暗差を確保するため、両者のコントラスト比を1.08以上とし、本文とリンクはそれぞれ送信背景に対して4.5以上かをテストします。Rose、Verdant、Teal では背景を明るくすると自動補正でリンクまで明るくなるため、0.2.6 のリンク色を補正の基準にしています。
+0.2.7 では各パレットから 0.2.6 の送信背景より一段明るい色を選び、[chat.json](chat.json) に値を転記しました。Noctis+ Lilac は自身の `--accent`、Lux は `panel.background`、Hibernus は `editor.snippetTabstopHighlightBorder`、Coral と Copper は `editorSuggestWidget.selectedBackground`、残る5色は `list.hoverBackground` が出典です。送信背景と会話面の明暗差を確保するため、両者のコントラスト比を1.08以上とし、本文とリンクはそれぞれ送信背景に対して4.5以上かをテストします。Rose、Verdant、Teal では背景を明るくすると自動補正でリンクまで明るくなるため、0.2.6 のリンク色を補正の基準にしています。
 
 ### 委譲メッセージ
 
@@ -63,7 +63,7 @@ Orca 1.4.310 は通常のユーザーメッセージの吹き出しに `--chat-u
 
 ### リンクとメニュー
 
-Lilac、Lux、Hibernus はインストール済みの [Noctis for Orca](https://github.com/Brezinben/orca-noctis) 1.0.0（`brezinben.noctis`、ミラーのコミット `cc62c015`）のリンク指定を使います。原版のインラインコードの指定は3色とも `#e9a149` です。Orca は背景とのコントラストが4.5対1に満たない指定を外し、本文色85%と背景色15%を混ぜて表示します。Plus ではこの表示色を直接指定してコードの背景を維持します。残る7色は各パレットのリンクと同じ方法で混ぜたコード文字色を使い、必要に応じて濃くします。
+Lilac、Lux、Hibernus はインストール済みの [Noctis for Orca](https://github.com/Brezinben/orca-noctis) 1.0.0（`brezinben.noctis`、ミラーのコミット `cc62c015`）のリンク指定を使います。原版のインラインコードの指定は3色とも `#e9a149` です。Orca は背景とのコントラストが4.5対1に満たない指定を外し、本文色85%と背景色15%を混ぜて表示します。Noctis+ ではこの表示色を直接指定してコードの背景を維持します。残る7色は各パレットのリンクと同じ方法で混ぜたコード文字色を使い、必要に応じて濃くします。
 
 設定の未選択項目と見出しは `--worktree-sidebar-foreground` をそれぞれ80%、65%の濃さで描くため、元の文字色をサイドバー背景に対して8対1以上に調整します。Lilac のメニューは原版の通常色 `#dedbf5`、選択色 `#d2ccff` より淡くしました。`--popover` はダイアログにも、`--accent` は項目のホバーにも反映されます。
 
@@ -104,7 +104,7 @@ Lilac、Lux、Hibernus はインストール済みの [Noctis for Orca](https://
 
 ## ダークのチャットとアプリ
 
-[Noctis 10.43.3 のダーク8色](https://github.com/liviuschera/noctis/tree/4a82370b2c064e36726c23e94f27ed3782bd6ecd/themes) を使います。無印のファイル名は `noctis.json`、表示名は **Noctis Plus** です。背景、本文、リンク指定、インラインコード文字、メニュー、左カラム、リストの強調色は Noctis for Orca 1.0.0 と同じです。Azureus の半透明の強調色は元のエディター背景と合成して `#04395a` にします。
+[Noctis 10.43.3 のダーク8色](https://github.com/liviuschera/noctis/tree/4a82370b2c064e36726c23e94f27ed3782bd6ecd/themes) を使います。無印のファイル名は `noctis.json`、表示名は **Noctis+** です。背景、本文、リンク指定、インラインコード文字、メニュー、左カラム、リストの強調色は Noctis for Orca 1.0.0 と同じです。Azureus の半透明の強調色は元のエディター背景と合成して `#04395a` にします。
 
 | テーマ | 会話面（計算値） | 送信背景 | リンク指定 | コード文字 | 選択タブ | 左の選択行 |
 |---|---|---|---|---|---|---|

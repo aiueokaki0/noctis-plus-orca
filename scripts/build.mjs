@@ -19,7 +19,7 @@ for (const key of Object.keys(chat.overrides)) {
 const themes = [], terminalThemes = []
 for (const id of variants) {
   const palette = read('palettes/' + id + '.json')
-  const title = palette.name.replace(/^Noctis\b/, 'Noctis Plus')
+  const title = palette.name.replace(/^Noctis\b/, 'Noctis+')
   const config = { ...chat[palette.base], ...chat.overrides[id] }
   function add(entries, directory, theme) {
     const path = directory + '/' + id + '.json'
