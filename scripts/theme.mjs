@@ -148,13 +148,17 @@ export function makeTheme(palette, config) {
     '--ring': c['editorCursor.foreground'],
     '--sidebar': sidebar,
     '--sidebar-foreground': readable(c['sideBar.foreground'], [sidebar]),
+    // In these palettes, a small amount of white makes the highlight blend
+    // into the sidebar. Keep the original accent for Settings and worktrees.
+    ...(!lilac && {
+      '--sidebar-accent': mix(accent, '#fff', 0.25),
+      '--worktree-sidebar-accent': accent
+    }),
     '--worktree-sidebar-foreground': navigationInk,
     '--host-badge': c['badge.background'],
     '--host-badge-foreground': readable(c['badge.foreground'], [c['badge.background']]),
     '--tab-bar': sidebar,
-    // Lilac reserves its stronger purple for the selected top tab. The Bot
-    // sidebar and Settings both inherit the lighter menu accent.
-    '--tab-active': lilac ? c['list.hoverBackground'] : bar,
+    '--tab-active': c['list.hoverBackground'],
     '--tab-active-foreground': '#26282b',
     '--tab-inactive': sidebar,
     '--tab-inactive-foreground': '#4b4e53',

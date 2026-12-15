@@ -37,7 +37,7 @@ for (const { id, path } of variants) {
     for (const [token, original] of Object.entries({
       background: 'editor.background', foreground: 'editor.foreground',
       'editor-surface': 'editor.background', sidebar: 'sideBar.background',
-      'tab-active': id === 'lilac' ? 'list.hoverBackground' : 'editorGroupHeader.tabsBackground',
+      'tab-active': 'list.hoverBackground',
       'tab-inactive': 'sideBar.background',
       'tab-bar': 'sideBar.background', card: 'editorGroupHeader.tabsBackground',
       'editor-selection': 'editor.selectionBackground'
@@ -73,12 +73,6 @@ for (const { id, path } of variants) {
     assert.ok(contrast(ink, sidebar) > contrast(t['--sidebar-foreground'], sidebar))
     assert.equal(t['--popover'], id === 'lilac' ? '#e7e5f5' : c['menu.background'])
     assert.equal(t['--accent'], id === 'lilac' ? '#e4e0fd' : c['list.hoverBackground'])
-    assert.equal(t['--sidebar-accent'], undefined)
-    assert.equal(t['--worktree-sidebar-accent'], undefined)
-    if (id === 'lilac') {
-      assert.equal(t['--tab-active'], '#d2ccff')
-      assert.equal(t['--tab-bar'], '#edecf8')
-    }
     assert.ok(contrast(t['--foreground'], t['--popover']) >= 4.5)
     assert.equal(t['--popover-foreground'], ink)
     // Orca 1.4.310 focuses dropdown rows on hover with a black 8% overlay.
@@ -88,6 +82,23 @@ for (const { id, path } of variants) {
     assert.ok(contrast(t['--primary'], '#fff') < contrast(c['button.background'], '#fff'))
     assert.ok(contrast(t['--primary'], disabled) >= 1.25)
     assert.ok(contrast(t['--primary-foreground'], t['--primary']) >= 5)
+  })
+
+  test(id + ': Bot chat highlight stays distinct without changing the menu or Settings', () => {
+    const row = t['--sidebar-accent'] ?? t['--accent']
+    const worktree = t['--worktree-sidebar-accent'] ?? row
+    assert.equal(worktree, t['--accent'])
+    assert.ok(contrast(row, t['--sidebar']) >= 1.07)
+    assert.ok(contrast(row, t['--accent-foreground']) >= 4.5)
+    if (id === 'lilac') {
+      assert.equal(row, '#e4e0fd')
+      assert.equal(t['--tab-active'], '#d2ccff')
+      assert.equal(t['--tab-bar'], '#edecf8')
+    } else {
+      assert.equal(t['--tab-active'], t['--accent'])
+      assert.equal(row, mix(t['--tab-active'], '#fff', 0.25))
+      assert.ok(contrast(row, '#fff') < contrast(t['--tab-active'], '#fff'))
+    }
   })
 
   test(id + ': neutral tab titles remain legible when selected, inactive or hovered', () => {
