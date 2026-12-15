@@ -11,15 +11,15 @@
     "selection-foreground": null
   },
   "overrides": {
-    "lilac": { "user-message": "#DCD9FC" },
-    "lux": { "user-message": "#F5E6C7" },
-    "hibernus": { "user-message": "#D2EBF0" },
-    "rose": { "user-message": "#F6DCE7" },
-    "verdant": { "user-message": "#D4EADB" },
-    "amber": { "user-message": "#F6E1BB" },
-    "slate": { "user-message": "#D7E4EC" },
-    "coral": { "user-message": "#F9DBCF" },
-    "teal": { "user-message": "#C5E9E5" },
-    "copper": { "user-message": "#ECD8C7" }
+    "lilac": { "user-message": "#E4E0FD" },
+    "lux": { "user-message": "#F6EDDA" },
+    "hibernus": { "user-message": "#D6F1F5" },
+    "rose": { "user-message": "#FAE4EC" },
+    "verdant": { "user-message": "#DBF1E3" },
+    "amber": { "user-message": "#F8E7C8" },
+    "slate": { "user-message": "#DFEAF0" },
+    "coral": { "user-message": "#FEE5DC" },
+    "teal": { "user-message": "#CFEEEA" },
+    "copper": { "user-message": "#F1DFCF" }
   }
 }

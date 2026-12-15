@@ -1,6 +1,6 @@
 # Noctis Plus for Orca
 
-VS Code の [Noctis](https://github.com/liviuschera/noctis) と [Noctis Light Plus](https://github.com/aiueokaki0/noctis-light-plus) をもとにした Orca のライトテーマ集です。送信メッセージの背景はテーマごとに異なります。Lilac は Noctis Lilac Chat と同じ **`#DCD9FC`** です。
+VS Code の [Noctis](https://github.com/liviuschera/noctis) と [Noctis Light Plus](https://github.com/aiueokaki0/noctis-light-plus) をもとにした Orca のライトテーマ集です。送信メッセージの背景には各テーマの既存の淡い色を使います。Lilac はメニュー選択色と同じ **`#E4E0FD`** です。
 
 | Orca での表示名 | 元の配色 | 背景 | 本文 | コードブロック |
 |---|---|---|---|---|
@@ -49,6 +49,8 @@ orca plugin install "$PWD" --json
 | `inline-code`, `inline-code-foreground`, `inline-code-border` | インラインコードの背景、文字、枠線 |
 | `code-block` | コードブロック、ツール出力、差分の背景 |
 | `selection`, `selection-foreground` | 選択した文字の背景と文字色 |
+
+Orca 1.4.310 では、Bot への依頼やワーカーの開始・引き継ぎ、受信したタスクと更新は、[通常の吹き出しとは別の行](PALETTE.md#委譲メッセージ)で表示されます。これらの行に個別の背景色を指定するテーマ設定はありません。
 
 変更後に Node.js 20 以降と Orca CLI で次を実行します。外部パッケージは不要です。ビルドが成功すると `themes/` とマニフェストを再生成し、最後のコマンドでローカルのコピーを更新します。明示した色でコントラストが不足すると、生成前に該当項目を表示して止まります。
 

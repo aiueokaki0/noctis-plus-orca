@@ -138,10 +138,36 @@ for (const { id, path } of variants) {
   })
 }
 
-test('each outgoing message has its own tint, retaining the Lilac chat color', () => {
-  const colors = variants.map(v => read(v.path).tokens['--chat-user-message'])
-  assert.equal(colors[0], '#DCD9FC')
-  assert.equal(new Set(colors).size, variants.length)
+test('outgoing bubbles reuse lighter palette colors distinct from the canvas', () => {
+  const sources = {
+    lux: 'panel.background',
+    hibernus: 'editor.snippetTabstopHighlightBorder',
+    coral: 'editorSuggestWidget.selectedBackground',
+    copper: 'editorSuggestWidget.selectedBackground'
+  }
+  const previous = {
+    lilac: '#DCD9FC', lux: '#F5E6C7', hibernus: '#D2EBF0', rose: '#F6DCE7', verdant: '#D4EADB',
+    amber: '#F6E1BB', slate: '#D7E4EC', coral: '#F9DBCF', teal: '#C5E9E5', copper: '#ECD8C7'
+  }
+  const colors = new Set()
+  for (const { id, path } of variants) {
+    const t = read(path).tokens
+    const c = read('palettes/' + id + '.json').colors
+    const color = t['--chat-user-message']
+    const source = id === 'lilac' ? t['--accent'] : c[sources[id] ?? 'list.hoverBackground']
+    assert.equal(color, source.toUpperCase(), id)
+    assert.ok(contrast(color, '#fff') < contrast(previous[id], '#fff'), id)
+    assert.ok(contrast(color, t['--background']) >= 1.08, id)
+    assert.ok(contrast(color, mix(t['--foreground'], t['--background'], 0.98)) >= 4.5, id)
+    colors.add(color)
+  }
+  assert.equal(colors.size, variants.length)
+})
+
+test('lighter bubbles retain the original Plus link inks', () => {
+  for (const [id, ink] of Object.entries({ rose: '#a74267', verdant: '#337257', teal: '#226f69' })) {
+    assert.equal(read('themes/' + id + '.json').tokens['--text-link'], ink)
+  }
 })
 
 test('chat overrides leave syntax and the source palette intact', () => {

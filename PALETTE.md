@@ -27,7 +27,7 @@
 | gitDecoration.*ResourceForeground | --git-decoration-*, --diff-added, --diff-removed | 追加 #009456、削除 #ff4000 |
 | diffEditor.*TextBackground | --diff-added-emphasis, --diff-removed-emphasis | #14b83230, #BB1F0522 |
 | Noctis for Orca または textLink.foreground | --text-link | #007989 |
-| Noctis Lilac Chat の送信背景 | --chat-user-message | #DCD9FC |
+| Plus Lilac の --accent | --chat-user-message | #E4E0FD |
 | descriptionForeground | --chat-muted-foreground | #908ea4 → #6c6a7b |
 | tab.inactiveBackground, tab.border | --chat-inline-code, --chat-inline-code-border | #e2dff6, #b5adeb |
 | Orca のコード文字色から調整 | --chat-inline-code-foreground | #2f2480 |
@@ -42,16 +42,26 @@ Orca 1.4.310 でアプリの配色に合わせた通常のチャットを想定�
 
 | テーマ | 送信背景 | リンク指定 | チャットリンク | インラインコード文字 | 送信可能時のボタン |
 |---|---|---|---|---|---|
-| Lilac | #DCD9FC | #007989 | #045580 | #2f2480 | #bbb3fc |
-| Lux | #F5E6C7 | #007d8d | #007180 | #266e76 | #72c4be |
-| Hibernus | #D2EBF0 | #007b8b | #00707e | #256e77 | #6ec3c3 |
-| Rose | #F6DCE7 | #a74267 | #954564 | #7b616e | #e5a3bd |
-| Verdant | #D4EADB | #337257 | #346a53 | #516e60 | #8dc5a9 |
-| Amber | #F6E1BB | #815a25 | #7b592a | #716046 | #dbb789 |
-| Slate | #D7E4EC | #506571 | #4a5e6a | #56656e | #aabac4 |
-| Coral | #F9DBCF | #93533e | #8a513f | #7d5c53 | #eaac9a |
-| Teal | #C5E9E5 | #226f69 | #226862 | #406c68 | #83c1be |
-| Copper | #ECD8C7 | #7c5941 | #72543f | #6e5d53 | #c2a893 |
+| Lilac | #E4E0FD | #007989 | #045580 | #2f2480 | #bbb3fc |
+| Lux | #F6EDDA | #007d8d | #007180 | #266e76 | #72c4be |
+| Hibernus | #D6F1F5 | #007b8b | #00707e | #256e77 | #6ec3c3 |
+| Rose | #FAE4EC | #a74267 | #954564 | #7b616e | #e5a3bd |
+| Verdant | #DBF1E3 | #337257 | #346a53 | #516e60 | #8dc5a9 |
+| Amber | #F8E7C8 | #815a25 | #7b592a | #716046 | #dbb789 |
+| Slate | #DFEAF0 | #506571 | #4a5e6a | #56656e | #aabac4 |
+| Coral | #FEE5DC | #93533e | #8a513f | #7d5c53 | #eaac9a |
+| Teal | #CFEEEA | #226f69 | #226862 | #406c68 | #83c1be |
+| Copper | #F1DFCF | #7c5941 | #72543f | #6e5d53 | #c2a893 |
+
+0.2.7 では各パレットから 0.2.6 の送信背景より一段明るい色を選び、[chat.json](chat.json) に値を転記しました。Lilac は Plus の `--accent`、Lux は `panel.background`、Hibernus は `editor.snippetTabstopHighlightBorder`、Coral と Copper は `editorSuggestWidget.selectedBackground`、残る5色は `list.hoverBackground` が出典です。送信背景と会話面の明暗差を確保するため、両者のコントラスト比を1.08以上とし、本文とリンクはそれぞれ送信背景に対して4.5以上かをテストします。Rose、Verdant、Teal では背景を明るくすると自動補正でリンクまで明るくなるため、0.2.6 のリンク色を補正の基準にしています。
+
+### 委譲メッセージ
+
+Orca 1.4.310 は通常のユーザーメッセージの吹き出しに `--chat-user-message` を使います。Bot への依頼カード（`botRequest`、`sentSessionRequest`）とワーカーの開始・再開・追加依頼・引き継ぎ行は、通常時の背景が透明です。受信側のタスク、メッセージ、更新も同じく透明です。Bot への依頼で展開できる内容は、回答や未送信の詳細です。件名だけの行に展開本文はありません。
+
+展開できる詳細と受信メールの本文には、会話面に共通の `--foreground` をライトで3.5%、ダークで4.5%重ねます。ワーカー行のホバーは4%です。テーマからこれらの背景だけを変える指定はありません。本文や他の画面の配色を守るため、アプリ共通の前景・背景は維持しています。
+
+### リンクとメニュー
 
 Lilac、Lux、Hibernus はインストール済みの [Noctis for Orca](https://github.com/Brezinben/orca-noctis) 1.0.0（`brezinben.noctis`、ミラーのコミット `cc62c015`）のリンク指定を使います。原版のインラインコードの指定は3色とも `#e9a149` です。Orca は背景とのコントラストが4.5対1に満たない指定を外し、本文色85%と背景色15%を混ぜて表示します。Plus ではこの表示色を直接指定してコードの背景を維持します。残る7色は各パレットのリンクと同じ方法で混ぜたコード文字色を使い、必要に応じて濃くします。
 

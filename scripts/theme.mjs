@@ -8,6 +8,12 @@ const noctisLinks = {
   'Noctis Lux': '#007d8d',
   'Noctis Hibernus': '#007b8b'
 }
+// Preserve the Plus 0.2.6 inks that would otherwise lighten with the bubbles.
+const plusLinks = {
+  'Noctis Rose': '#a74267',
+  'Noctis Verdant': '#337257',
+  'Noctis Teal': '#226f69'
+}
 
 function rgb(hex) {
   if (!/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(hex)) throw Error('Expected an opaque hex color: ' + hex)
@@ -109,7 +115,8 @@ function chatTokens({ name, colors: c }, config) {
     values[key] = color
   }
   const tokens = Object.fromEntries(Object.entries(values).map(([k, v]) => ['--chat-' + k, v]))
-  const link = noctisLinks[name] ?? readable(c['textLink.foreground'], [bg, user, inline, values['code-block']])
+  const link = noctisLinks[name] ?? readable(plusLinks[name] ?? c['textLink.foreground'],
+    [bg, user, inline, values['code-block']])
   const chatLink = mix(link, fg, 0.7)
   for (const surface of [bg, user, inline, values['code-block']]) {
     if (contrast(chatLink, surface) < 4.5) throw Error('Chat link needs 4.5:1 contrast on ' + surface)
