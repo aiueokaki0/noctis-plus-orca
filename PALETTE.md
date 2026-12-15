@@ -20,6 +20,8 @@
 | menu.background（Lilac のみ変更） | --popover | #f6f5fc |
 | button.background 55% と editor.background 45% | --primary | #bbb3fc |
 | list.hoverBackground（Lilac のみ変更） | --accent | #e4e0fd |
+| list.hoverBackground（Lilac のみ指定） | --sidebar-accent | #d2ccff |
+| メニューと同じ色（Lilac のみ指定） | --worktree-sidebar-accent | #e4e0fd |
 | panel.border, input.border | --border, --input | #aea4f4, #dedbf5 |
 | editorGroup.border | --split-divider | #d4d0f1 |
 | badge.background | --host-badge | #7060eb |
@@ -55,6 +57,8 @@ Orca 1.4.310 でアプリの配色に合わせた通常のチャットを想定�
 Lilac、Lux、Hibernus はインストール済みの [Noctis for Orca](https://github.com/Brezinben/orca-noctis) 1.0.0（`brezinben.noctis`、ミラーのコミット `cc62c015`）のリンク指定を使います。原版のインラインコードの指定は3色とも `#e9a149` です。Orca は背景とのコントラストが4.5対1に満たない指定を外し、本文色85%と背景色15%を混ぜて表示します。Plus ではこの表示色を直接指定してコードの背景を維持します。残る7色は各パレットのリンクと同じ方法で混ぜたコード文字色を使い、必要に応じて濃くします。
 
 設定の未選択項目と見出しは `--worktree-sidebar-foreground` をそれぞれ80%、65%の濃さで描くため、元の文字色をサイドバー背景に対して8対1以上に調整します。Lilac のメニューは原版の通常色 `#dedbf5`、選択色 `#d2ccff` より淡くしました。`--popover` はダイアログにも、`--accent` は項目のホバーにも反映されます。
+
+Lilac では左の Bot チャット選択行に従来の `#d2ccff` を指定しています。Orca はこの行のホバーや一部のサイドバー操作にも `--sidebar-accent` を使います。設定やワークツリーの選択色には別途 `--worktree-sidebar-accent` を指定し、メニューと同じ淡い色を維持します。
 
 チャットの送信可能時は通常の主要ボタンと `--primary` と `--primary-foreground` を共有します。矢印は背景と5対1以上になるようにしています。無効時は Orca が本文色を不透明度12%で背景に重ね、矢印には `--muted-foreground` を使います。
 

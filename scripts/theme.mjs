@@ -125,6 +125,7 @@ export function makeTheme(palette, config) {
   const strip = c['tab.activeBackground']
   const lilac = palette.name === 'Noctis Lilac'
   const popover = lilac ? '#f6f5fc' : c['menu.background']
+  const accent = lilac ? '#e4e0fd' : c['list.hoverBackground']
   const primary = mix(c['button.background'], bg, 0.55)
   const tokens = {
     '--background': bg,
@@ -138,13 +139,19 @@ export function makeTheme(palette, config) {
     '--primary-foreground': readable(fg, [primary], 5),
     '--muted': bg,
     '--muted-foreground': readable(c.descriptionForeground, [bg]),
-    '--accent': lilac ? '#e4e0fd' : c['list.hoverBackground'],
+    '--accent': accent,
     '--accent-foreground': c['list.hoverForeground'],
     '--border': c['panel.border'],
     '--input': c['input.border'],
     '--ring': c['editorCursor.foreground'],
     '--sidebar': sidebar,
     '--sidebar-foreground': readable(c['sideBar.foreground'], [sidebar]),
+    // Bot chats use sidebar-accent for selection and hover. Keep the lighter
+    // menu accent in Settings and worktrees instead of inheriting this override.
+    ...(lilac && {
+      '--sidebar-accent': c['list.hoverBackground'],
+      '--worktree-sidebar-accent': accent
+    }),
     // Settings renders inactive navigation labels at 80% and group names at 65%.
     '--worktree-sidebar-foreground': readable(fg, [sidebar], 8),
     '--host-badge': c['badge.background'],

@@ -72,6 +72,14 @@ for (const { id, path } of variants) {
     assert.ok(contrast(ink, sidebar) > contrast(t['--sidebar-foreground'], sidebar))
     assert.equal(t['--popover'], id === 'lilac' ? '#f6f5fc' : c['menu.background'])
     assert.equal(t['--accent'], id === 'lilac' ? '#e4e0fd' : c['list.hoverBackground'])
+    if (id === 'lilac') {
+      assert.equal(t['--sidebar-accent'], '#d2ccff')
+      assert.equal(t['--worktree-sidebar-accent'], '#e4e0fd')
+      assert.ok(contrast(t['--sidebar-accent'], t['--accent-foreground']) >= 4.5)
+    } else {
+      assert.equal(t['--sidebar-accent'], undefined)
+      assert.equal(t['--worktree-sidebar-accent'], undefined)
+    }
     assert.ok(contrast(t['--foreground'], t['--popover']) >= 4.5)
     const disabled = mix(t['--foreground'], t['--background'], 0.12)
     assert.ok(contrast(t['--primary'], '#fff') < contrast(c['button.background'], '#fff'))
