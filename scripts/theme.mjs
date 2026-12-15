@@ -149,17 +149,13 @@ export function makeTheme(palette, config) {
     '--ring': c['editorCursor.foreground'],
     '--sidebar': sidebar,
     '--sidebar-foreground': readable(c['sideBar.foreground'], [sidebar]),
-    // Bot chats use sidebar-accent for selection and hover. Keep the lighter
-    // menu accent in Settings and worktrees instead of inheriting this override.
-    ...(lilac && {
-      '--sidebar-accent': c['list.hoverBackground'],
-      '--worktree-sidebar-accent': accent
-    }),
     '--worktree-sidebar-foreground': navigationInk,
     '--host-badge': c['badge.background'],
     '--host-badge-foreground': readable(c['badge.foreground'], [c['badge.background']]),
     '--tab-bar': strip,
-    '--tab-active': bar,
+    // Lilac reserves its stronger purple for the selected top tab. The Bot
+    // sidebar and Settings both inherit the lighter menu accent.
+    '--tab-active': lilac ? c['list.hoverBackground'] : bar,
     '--tab-active-foreground': '#26282b',
     '--tab-inactive': strip,
     '--tab-inactive-foreground': '#4b4e53',

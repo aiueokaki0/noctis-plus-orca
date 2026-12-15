@@ -37,7 +37,8 @@ for (const { id, path } of variants) {
     for (const [token, original] of Object.entries({
       background: 'editor.background', foreground: 'editor.foreground',
       'editor-surface': 'editor.background', sidebar: 'sideBar.background',
-      'tab-active': 'editorGroupHeader.tabsBackground', 'tab-inactive': 'tab.activeBackground',
+      'tab-active': id === 'lilac' ? 'list.hoverBackground' : 'editorGroupHeader.tabsBackground',
+      'tab-inactive': 'tab.activeBackground',
       'tab-bar': 'tab.activeBackground', card: 'editorGroupHeader.tabsBackground',
       'editor-selection': 'editor.selectionBackground'
     })) assert.equal(t['--' + token], palette.colors[original])
@@ -72,13 +73,11 @@ for (const { id, path } of variants) {
     assert.ok(contrast(ink, sidebar) > contrast(t['--sidebar-foreground'], sidebar))
     assert.equal(t['--popover'], id === 'lilac' ? '#f6f5fc' : c['menu.background'])
     assert.equal(t['--accent'], id === 'lilac' ? '#e4e0fd' : c['list.hoverBackground'])
+    assert.equal(t['--sidebar-accent'], undefined)
+    assert.equal(t['--worktree-sidebar-accent'], undefined)
     if (id === 'lilac') {
-      assert.equal(t['--sidebar-accent'], '#d2ccff')
-      assert.equal(t['--worktree-sidebar-accent'], '#e4e0fd')
-      assert.ok(contrast(t['--sidebar-accent'], t['--accent-foreground']) >= 4.5)
-    } else {
-      assert.equal(t['--sidebar-accent'], undefined)
-      assert.equal(t['--worktree-sidebar-accent'], undefined)
+      assert.equal(t['--tab-active'], '#d2ccff')
+      assert.equal(t['--tab-bar'], '#f2f1f8')
     }
     assert.ok(contrast(t['--foreground'], t['--popover']) >= 4.5)
     assert.equal(t['--popover-foreground'], ink)

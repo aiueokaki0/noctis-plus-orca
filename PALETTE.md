@@ -12,7 +12,8 @@
 | editor.foreground | --foreground, --chat-bold-foreground | #0c006b |
 | editor.selectionBackground | --editor-selection | #b4adeb77 |
 | editorCursor.foreground | --ring | #5c49e9 |
-| editorGroupHeader.tabsBackground | --card, --tab-active | #e2dff6 |
+| editorGroupHeader.tabsBackground | --card | #e2dff6 |
+| Lilac は list.hoverBackground、他は editorGroupHeader.tabsBackground | --tab-active | #d2ccff |
 | tab.activeBackground | --tab-bar, --tab-inactive | #f2f1f8 |
 | タブ名（選択中、未選択） | --tab-active-foreground, --tab-inactive-foreground | #26282b, #4b4e53 |
 | sideBar.background | --sidebar | #edecf8 |
@@ -20,8 +21,6 @@
 | menu.background（Lilac のみ変更） | --popover | #f6f5fc |
 | button.background 55% と editor.background 45% | --primary | #bbb3fc |
 | list.hoverBackground（Lilac のみ変更） | --accent | #e4e0fd |
-| list.hoverBackground（Lilac のみ指定） | --sidebar-accent | #d2ccff |
-| メニューと同じ色（Lilac のみ指定） | --worktree-sidebar-accent | #e4e0fd |
 | panel.border, input.border | --border, --input | #aea4f4, #dedbf5 |
 | editorGroup.border | --split-divider | #d4d0f1 |
 | badge.background | --host-badge | #7060eb |
@@ -60,7 +59,7 @@ Lilac、Lux、Hibernus はインストール済みの [Noctis for Orca](https://
 
 左下のアカウントメニューを開いたときの「設定」などの項目名には、左カラムと同じ元の文字色を使います。Orca のメニューは通常時にそのままの濃さで描き、ホバー時は背景に黒を8%重ねます。同じ `--popover-foreground` を使う他のポップアップでも通常文字が濃くなります。無効時の不透明度40%と警告色は Orca の指定を維持します。
 
-Lilac では左の Bot チャット選択行に従来の `#d2ccff` を指定しています。Orca はこの行のホバーや一部のサイドバー操作にも `--sidebar-accent` を使います。設定やワークツリーの選択色には別途 `--worktree-sidebar-accent` を指定し、メニューと同じ淡い色を維持します。
+Lilac の上部で選択中のタブは `#d2ccff`、タブバーは `#f2f1f8` です。左の Bot チャットの選択行とホバー、設定の選択項目は `--sidebar-accent` と `--worktree-sidebar-accent` の継承を通じて、メニューと同じ淡い `--accent`（`#e4e0fd`）になります。
 
 チャットの送信可能時は通常の主要ボタンと `--primary` と `--primary-foreground` を共有します。矢印は背景と5対1以上になるようにしています。無効時は Orca が本文色を不透明度12%で背景に重ね、矢印には `--muted-foreground` を使います。
 
