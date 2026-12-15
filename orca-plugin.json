@@ -2,13 +2,14 @@
   "manifestVersion": 2,
   "id": "noctis-plus-orca",
   "name": "Noctis Plus for Orca",
-  "version": "0.3.0",
+  "version": "1.0.0",
   "description": "Ten light and eight dark app and terminal themes from Noctis and Noctis Light Plus with configurable chat colors.",
   "author": {
     "name": "aiueokaki0",
     "url": "https://github.com/aiueokaki0"
   },
   "license": "MIT",
+  "repository": "https://github.com/aiueokaki0/noctis-plus-orca",
   "engines": {
     "orca": ">=1.4.310"
   },

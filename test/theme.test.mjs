@@ -16,6 +16,14 @@ const noctisChat = {
   hibernus: ['#007b8b', '#00707e', '#256e77']
 }
 
+test('plugin and development package have the same release metadata', () => {
+  const metadata = read('package.json')
+  assert.equal(manifest.id, metadata.name)
+  assert.equal(manifest.version, metadata.version)
+  assert.equal(manifest.license, metadata.license)
+  assert.equal(manifest.repository, 'https://github.com/aiueokaki0/noctis-plus-orca')
+})
+
 test('content only, with ten light themes and the eight original Noctis dark themes', () => {
   assert.equal(manifest.execution, 'data')
   assert.deepEqual(Object.keys(manifest.contributes), ['themes', 'terminalThemes'])
