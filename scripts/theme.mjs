@@ -124,7 +124,7 @@ export function makeTheme(palette, config) {
   const sidebar = c['sideBar.background'], bar = c['editorGroupHeader.tabsBackground']
   const strip = c['tab.activeBackground']
   const lilac = palette.name === 'Noctis Lilac'
-  const popover = lilac ? '#f6f5fc' : c['menu.background']
+  const popover = lilac ? '#e7e5f5' : c['menu.background']
   const accent = lilac ? '#e4e0fd' : c['list.hoverBackground']
   const primary = mix(c['button.background'], bg, 0.55)
   // Settings renders inactive navigation labels at 80% and group names at 65%.

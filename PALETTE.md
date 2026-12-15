@@ -18,7 +18,7 @@
 | タブ名（選択中、未選択） | --tab-active-foreground, --tab-inactive-foreground | #26282b, #4b4e53 |
 | sideBar.background | --sidebar | #edecf8 |
 | editor.foreground から調整 | --worktree-sidebar-foreground, --popover-foreground | #0c006b |
-| menu.background（Lilac のみ変更） | --popover | #f6f5fc |
+| menu.background（Lilac のみ変更） | --popover | #e7e5f5 |
 | button.background 55% と editor.background 45% | --primary | #bbb3fc |
 | list.hoverBackground（Lilac のみ変更） | --accent | #e4e0fd |
 | panel.border, input.border | --border, --input | #aea4f4, #dedbf5 |

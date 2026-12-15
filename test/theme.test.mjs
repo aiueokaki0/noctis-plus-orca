@@ -71,7 +71,7 @@ for (const { id, path } of variants) {
     assert.ok(contrast(mix(ink, sidebar, 0.8), sidebar) >= 4.5)
     assert.ok(contrast(mix(ink, sidebar, 0.65), sidebar) >= 3)
     assert.ok(contrast(ink, sidebar) > contrast(t['--sidebar-foreground'], sidebar))
-    assert.equal(t['--popover'], id === 'lilac' ? '#f6f5fc' : c['menu.background'])
+    assert.equal(t['--popover'], id === 'lilac' ? '#e7e5f5' : c['menu.background'])
     assert.equal(t['--accent'], id === 'lilac' ? '#e4e0fd' : c['list.hoverBackground'])
     assert.equal(t['--sidebar-accent'], undefined)
     assert.equal(t['--worktree-sidebar-accent'], undefined)
