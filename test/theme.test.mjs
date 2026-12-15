@@ -81,6 +81,10 @@ for (const { id, path } of variants) {
       assert.equal(t['--worktree-sidebar-accent'], undefined)
     }
     assert.ok(contrast(t['--foreground'], t['--popover']) >= 4.5)
+    assert.equal(t['--popover-foreground'], ink)
+    // Orca 1.4.310 focuses dropdown rows on hover with a black 8% overlay.
+    assert.ok(contrast(ink, mix('#000', t['--popover'], 0.08)) >= 4.5)
+    assert.ok(contrast(ink, t['--accent']) >= 4.5)
     const disabled = mix(t['--foreground'], t['--background'], 0.12)
     assert.ok(contrast(t['--primary'], '#fff') < contrast(c['button.background'], '#fff'))
     assert.ok(contrast(t['--primary'], disabled) >= 1.25)

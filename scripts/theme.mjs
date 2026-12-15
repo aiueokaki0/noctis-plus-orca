@@ -127,6 +127,9 @@ export function makeTheme(palette, config) {
   const popover = lilac ? '#f6f5fc' : c['menu.background']
   const accent = lilac ? '#e4e0fd' : c['list.hoverBackground']
   const primary = mix(c['button.background'], bg, 0.55)
+  // Settings renders inactive navigation labels at 80% and group names at 65%.
+  // The account dropdown uses the full ink over its normal and hovered surfaces.
+  const navigationInk = readable(fg, [sidebar], 8)
   const tokens = {
     '--background': bg,
     '--editor-surface': bg,
@@ -134,7 +137,7 @@ export function makeTheme(palette, config) {
     '--editor-selection': c['editor.selectionBackground'],
     '--card': bar,
     '--popover': popover,
-    '--popover-foreground': readable(c['menu.foreground'], [popover]),
+    '--popover-foreground': navigationInk,
     '--primary': primary,
     '--primary-foreground': readable(fg, [primary], 5),
     '--muted': bg,
@@ -152,8 +155,7 @@ export function makeTheme(palette, config) {
       '--sidebar-accent': c['list.hoverBackground'],
       '--worktree-sidebar-accent': accent
     }),
-    // Settings renders inactive navigation labels at 80% and group names at 65%.
-    '--worktree-sidebar-foreground': readable(fg, [sidebar], 8),
+    '--worktree-sidebar-foreground': navigationInk,
     '--host-badge': c['badge.background'],
     '--host-badge-foreground': readable(c['badge.foreground'], [c['badge.background']]),
     '--tab-bar': strip,
