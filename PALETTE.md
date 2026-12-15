@@ -1,6 +1,6 @@
 # VS Code から Orca への対応
 
-[Noctis 10.43.3](https://github.com/liviuschera/noctis) の11色と、[Noctis Light Plus 0.2.0](https://github.com/aiueokaki0/noctis-light-plus/tree/8187946764c08447860b9302c18e3fe070185371) の7色を [palettes](palettes) に収録しています。各ファイルに出典、元ファイル名、全 UI 色、構文色と書体があり、全18色で一致するスコープ一覧を [scopes.json](palettes/scopes.json) にまとめています。元の JSON は `name`、`type`、`colors` と、各 `syntax` キーに対応するスコープと設定を順番に組み合わせた `tokenColors` から復元できます。
+[Noctis 10.43.3](https://github.com/liviuschera/noctis) の11色と追加のライトテーマ7色を [palettes](palettes) に収録しています。各ファイルに出典、元ファイル名、全 UI 色、構文色と書体があり、全18色で一致するスコープ一覧を [scopes.json](palettes/scopes.json) にまとめています。元の JSON は `name`、`type`、`colors` と、各 `syntax` キーに対応するスコープと設定を順番に組み合わせた `tokenColors` から復元できます。
 
 ## UI
 
@@ -100,7 +100,7 @@ Lilac、Lux、Hibernus はインストール済みの [Noctis for Orca](https://
 
 ## 入力を更新する
 
-原版を更新するときだけ `node scripts/import.mjs /path/to/liviuschera.noctis /path/to/noctis-light-plus` を実行します。両方とも VS Code 拡張の `package.json` を含むフォルダを指定します。コピー先はこのリポジトリの `palettes/` だけです。各拡張の登録情報 `uiTheme` からライトとダークを判定しています。Lilac の JSON 本体は `type: dark` ですが、登録は `vs` なのでライトとして扱います。全テーマで規則が一致しなくなった場合は書き出す前に停止します。
+原版を更新するときだけ `node scripts/import.mjs /path/to/liviuschera.noctis /path/to/additional-themes` を実行します。両方とも VS Code 拡張の `package.json` を含むフォルダを指定します。コピー先はこのリポジトリの `palettes/` だけです。各拡張の登録情報 `uiTheme` からライトとダークを判定しています。Lilac の JSON 本体は `type: dark` ですが、登録は `vs` なのでライトとして扱います。全テーマで規則が一致しなくなった場合は書き出す前に停止します。
 
 ## ダークのチャットとアプリ
 

@@ -8,7 +8,7 @@ const root = fileURLToPath(new URL('../', import.meta.url))
 const read = file => JSON.parse(readFileSync(file, 'utf8'))
 const save = (file, data) => writeFileSync(resolve(root, file), JSON.stringify(data, null, 2) + '\n')
 const [original, plus] = process.argv.slice(2)
-if (!original || !plus) throw Error('Pass the Noctis and Noctis Light Plus extension directories')
+if (!original || !plus) throw Error('Pass the Noctis extension directory followed by the additional themes directory')
 
 let scopes
 const palettes = new Map()

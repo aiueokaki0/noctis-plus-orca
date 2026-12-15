@@ -2,15 +2,17 @@
 
 Noctis Plus adds 10 light and 8 dark themes to Orca. Each app theme has a matching terminal theme with the same name.
 
+![Illustrated editor windows showing the Teal, Rose, Amber, Verdant, Slate, Coral, and Copper themes in Noctis Plus for Orca.](images/noctis-plus-light-cover.jpg)
+
 ## Installation
 
-With Orca 1.4.310 or later running, use the Orca CLI to install [v1.0.0](https://github.com/aiueokaki0/noctis-plus-orca/releases/tag/v1.0.0) from GitHub.
+With Orca 1.4.310 or later running, use the Orca CLI to install [v1.0.1](https://github.com/aiueokaki0/noctis-plus-orca/releases/tag/v1.0.1) from GitHub.
 
 ```sh
-orca plugin install aiueokaki0/noctis-plus-orca@v1.0.0
+orca plugin install aiueokaki0/noctis-plus-orca@v1.0.1
 ```
 
-Omit `@v1.0.0` to install the latest release.
+Omit `@v1.0.1` to install the latest release.
 
 ## Choosing a theme
 
@@ -23,9 +25,4 @@ Open **Settings → Appearance**. You can choose app and terminal themes indepen
 
 Noctis Plus for Orca © 2026 aiueokaki0 ([MIT License](LICENSE)).
 
-This plugin is based on two VS Code theme collections.
-
-- [Noctis](https://github.com/liviuschera/noctis) © 2018 Liviu Schera ([MIT](licenses/Noctis.md))
-- [Noctis Light Plus](https://github.com/aiueokaki0/noctis-light-plus) © 2026 aiueokaki0 ([MIT](licenses/NoctisLightPlus.md))
-
-[Noctis for Orca](https://github.com/Brezinben/orca-noctis) also served as a reference.
+Based on [Noctis](https://github.com/liviuschera/noctis) © 2018 Liviu Schera ([MIT](licenses/Noctis.md)). [Noctis for Orca](https://github.com/Brezinben/orca-noctis) also served as a reference.
