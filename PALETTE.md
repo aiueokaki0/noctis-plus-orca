@@ -34,9 +34,9 @@
 | textCodeBlock.background | --chat-code-block | #edecf8 |
 | list.inactiveSelectionBackground, editor.foreground | --chat-selection, --chat-selection-foreground | #d7d3f3, #0c006b |
 
-`--chat-*` は [chat.json](chat.json) の指定を優先します。送信背景を `null` にすると `list.hoverBackground` に戻ります。無視されたファイルの Git 装飾は半透明の原色の RGB 部分を使い、サイドバーとのコントラストを調整します。
+`--chat-*` は [chat.json](chat.json) の指定を優先します。送信背景を `null` にすると、ライトは `list.hoverBackground`、ダークは下記の選択色を使った既定値になります。無視されたファイルの Git 装飾は半透明の原色の RGB 部分を使い、サイドバーとのコントラストを調整します。
 
-## チャットとアプリの表示色
+## ライトのチャットとアプリの表示色
 
 Orca 1.4.310 でアプリの配色に合わせた通常のチャットを想定しています。リンクの列は順にテーマの指定値と、チャットがその色を70%、本文色を30%使って描く色の計算値です。コードを含むリンクではリンク色が優先されます。
 
@@ -71,9 +71,9 @@ Lilac、Lux、Hibernus はインストール済みの [Noctis for Orca](https://
 
 ## 選択中のタブと左カラム
 
-全10テーマで、タブバーと未選択タブは左カラムと同じ背景色です。選択中のタブには元の `list.hoverBackground` を使います。Lilac は選択タブが `#d2ccff`、左の Bot チャットの選択行はメニューと同じ `#e4e0fd` です。
+全18テーマで、タブバーと未選択タブは左カラムと同じ背景色です。選択中のタブには元の `list.hoverBackground` を使います。Lilac は選択タブが `#d2ccff`、左の Bot チャットの選択行はメニューと同じ `#e4e0fd` です。
 
-他の9色は 0.2.5 で Bot チャットの選択行に使っていた色を選択タブに移し、その色25%と白75%を混ぜた淡い色を `--sidebar-accent` に指定します。少量の白を混ぜると左カラムの明るさに近づき過ぎるため、左カラムより明るくして区別します。Orca はこの色を Bot チャットのホバーや一部のサイドバー操作にも使います。メニューの `--accent` は維持し、設定とワークツリーが参照する `--worktree-sidebar-accent` にも従来の色を明示します。
+ライトの他の9色は 0.2.5 で Bot チャットの選択行に使っていた色を選択タブに移し、その色25%と白75%を混ぜた淡い色を `--sidebar-accent` に指定します。Orca はこの色を Bot チャットのホバーや一部のサイドバー操作にも使います。メニューの `--accent` は維持し、設定とワークツリーが参照する `--worktree-sidebar-accent` にも従来の色を明示します。
 
 チャットの送信可能時は通常の主要ボタンと `--primary` と `--primary-foreground` を共有します。矢印は背景と5対1以上になるようにしています。無効時は Orca が本文色を不透明度12%で背景に重ね、矢印には `--muted-foreground` を使います。
 
@@ -102,6 +102,50 @@ Lilac、Lux、Hibernus はインストール済みの [Noctis for Orca](https://
 
 原版を更新するときだけ `node scripts/import.mjs /path/to/liviuschera.noctis /path/to/noctis-light-plus` を実行します。両方とも VS Code 拡張の `package.json` を含むフォルダを指定します。コピー先はこのリポジトリの `palettes/` だけです。各拡張の登録情報 `uiTheme` からライトとダークを判定しています。Lilac の JSON 本体は `type: dark` ですが、登録は `vs` なのでライトとして扱います。全テーマで規則が一致しなくなった場合は書き出す前に停止します。
 
-## ダークを追加するとき
+## ダークのチャットとアプリ
 
-Noctis、Azureus、Bordo、Obscuro、Sereno、Uva、Viola、Minimus の原色は保存済みです。現在のマニフェストに含めていません。追加時は [build.mjs](scripts/build.mjs) の `variants` に対象 ID を加え、`chat.json` に `dark` を設けて夜間用の送信背景と文字色を設定します。テストの収録一覧と明暗の期待値を更新し、生成、コントラスト検証、実画面での確認を行います。ターミナルテーマは独立した設定です。
+[Noctis 10.43.3 のダーク8色](https://github.com/liviuschera/noctis/tree/4a82370b2c064e36726c23e94f27ed3782bd6ecd/themes) を使います。無印のファイル名は `noctis.json`、表示名は **Noctis Plus** です。背景、本文、リンク指定、インラインコード文字、メニュー、左カラム、リストの強調色は Noctis for Orca 1.0.0 と同じです。Azureus の半透明の強調色は元のエディター背景と合成して `#04395a` にします。
+
+| テーマ | 会話面（計算値） | 送信背景 | リンク指定 | コード文字 | 選択タブ | 左の選択行 |
+|---|---|---|---|---|---|---|
+| Noctis | #0e2d31 | #093c42 | #40d4e7 | #e4b781 | #0b515b | #093f46 |
+| Azureus | #102f43 | #0b3a58 | #49ace9 | #ffc180 | #04395a | #05314c |
+| Bordo | #3a3134 | #4a3c41 | #f18eb0 | #ffc180 | #533641 | #453038 |
+| Obscuro | #0c1d20 | #072e34 | #40d4e7 | #e4b781 | #0b515b | #083a41 |
+| Sereno | #0f363a | #09434a | #40d4e7 | #e4b781 | #0b515b | #09424a |
+| Uva | #312e48 | #393559 | #998ef1 | #ffc180 | #383866 | #313055 |
+| Viola | #382c45 | #443356 | #bf8ef1 | #ffc180 | #6a448d | #54386f |
+| Minimus | #24313a | #263945 | #5998c0 | #dfc09f | #00558a | #084469 |
+
+Orca のダークの会話面は背景95%と本文色5%の合成です。送信背景は元のエディター選択色をエディター背景に重ねた色70%と背景30%を使います。チャットでの文字選択はエディターカーソル色27%と背景73%を混ぜ、選択文字のコントラストを4.5以上に補正します。コードブロックは各色のターミナル背景です。
+
+選択タブはリストの強調色、左の選択行はその色65%と左カラム35%です。選択中と未選択のタブ名は `#f5f5f6` と `#c7cace`。設定とメニューの文字色は左カラムとの比を9以上、強調色との比を4.5以上にします。送信可能時のボタンには元のボタン色55%と白45%を使い、矢印は暗い背景色をもとに5以上の比を確保します。
+
+## ターミナル
+
+[Orca のターミナル仕様](https://github.com/stablyai/orca/blob/main/docs/reference/plugin-themes.md#terminal-themes)に合わせて、アプリテーマと同じ ID と表示名で [terminal/](terminal) の JSON を `contributes.terminalThemes` に登録します。アプリとは別に「ターミナルテーマ」で選びます。元の VS Code の `terminal.background`、`terminal.foreground`、`terminalCursor.foreground`、`terminalCursor.background` を順に背景、文字、カーソル、ブロックカーソル上の文字に使用します。
+
+| テーマ | 背景 | 文字・カーソル | 選択背景 | 16色の最低コントラスト比 |
+|---|---|---|---|---:|
+| [Lilac](terminal/lilac.json) | #e9e7f3 | #0c006b | #d0ccef | 4.50 |
+| [Lux](terminal/lux.json) | #f6edda | #005661 | #c0ded7 | 4.50 |
+| [Hibernus](terminal/hibernus.json) | #e1eeef | #005661 | #a6d9e0 | 4.50 |
+| [Rose](terminal/rose.json) | #f8ecef | #6c4d5d | #eec8d5 | 4.50 |
+| [Verdant](terminal/verdant.json) | #edf5e9 | #355848 | #c1e0ca | 4.51 |
+| [Amber](terminal/amber.json) | #f2e4cc | #6c5634 | #e8d1a9 | 4.50 |
+| [Slate](terminal/slate.json) | #e7edf0 | #3c4f59 | #cad6dc | 4.50 |
+| [Coral](terminal/coral.json) | #f8e7db | #744b40 | #f1cbbb | 4.50 |
+| [Teal](terminal/teal.json) | #e4f3f1 | #235652 | #b7deda | 4.50 |
+| [Copper](terminal/copper.json) | #efe3d5 | #5b473b | #dcc9b7 | 4.50 |
+| [Noctis](terminal/noctis.json) | #03191b | #b2cacd | #083d43 | 4.52 |
+| [Azureus](terminal/azureus.json) | #051b29 | #becfda | #0b3a58 | 4.55 |
+| [Bordo](terminal/bordo.json) | #272022 | #cbbec2 | #4d3c42 | 4.56 |
+| [Obscuro](terminal/obscuro.json) | #020c0e | #b2cacd | #073339 | 4.52 |
+| [Sereno](terminal/sereno.json) | #041d20 | #b2cacd | #094047 | 4.54 |
+| [Uva](terminal/uva.json) | #1f1d30 | #c5c2d6 | #393658 | 4.51 |
+| [Viola](terminal/viola.json) | #291d35 | #ccbfd9 | #48365b | 4.51 |
+| [Minimus](terminal/minimus.json) | #0e1920 | #c5cdd3 | #223541 | 4.52 |
+
+選択背景は `editor.selectionBackground` を端末背景に重ねます。背景との比が1.2未満なら、`selection.background` を同様に重ねた色と半分ずつ混ぜます。選択中は文字色を固定して可読性を保ちます。Lilac とダーク8色の選択背景は Noctis for Orca と一致します。
+
+ANSI の通常8色と明色8色にはそれぞれ元の `terminal.ansi*` を使い、各背景に対する文字のコントラストが不足する色だけを補正します。ライトの通常色は5.7以上、明色は4.5以上が目安です。ダークでは黒を4.5以上、明るい黒を5.7以上にし、残り14色は原色のままです。表はテーマ値からの計算で、Orca の追加補正、背景の透明度、アプリ自身の24ビット色指定によって実際の描画は変わります。

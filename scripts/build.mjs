@@ -1,7 +1,10 @@
-import { writeFileSync } from 'node:fs'
-import { makeTheme, read } from './theme.mjs'
+import { mkdirSync, writeFileSync } from 'node:fs'
+import { makeTheme, makeTerminalTheme, read } from './theme.mjs'
 
-const variants = ['lilac', 'lux', 'hibernus', 'rose', 'verdant', 'amber', 'slate', 'coral', 'teal', 'copper']
+const variants = [
+  'lilac', 'lux', 'hibernus', 'rose', 'verdant', 'amber', 'slate', 'coral', 'teal', 'copper',
+  'noctis', 'azureus', 'bordo', 'obscuro', 'sereno', 'uva', 'viola', 'minimus'
+]
 const chat = read('chat.json')
 const manifest = read('orca-plugin.json')
 const output = new Map()
@@ -13,22 +16,28 @@ for (const key of Object.keys(chat.overrides)) {
   if (!variants.includes(key)) throw Error('Unknown chat variant: ' + key)
 }
 
-manifest.contributes.themes = variants.map(id => {
+const themes = [], terminalThemes = []
+for (const id of variants) {
   const palette = read('palettes/' + id + '.json')
-  const path = 'themes/' + id + '.json'
-  const title = 'Noctis Plus ' + palette.name.split(' ').at(-1)
+  const title = palette.name.replace(/^Noctis\b/, 'Noctis Plus')
   const config = { ...chat[palette.base], ...chat.overrides[id] }
-  try {
-    const theme = makeTheme(palette, config)
-    const json = JSON.stringify(theme) + '\n'
-    if (Buffer.byteLength(json) > 16384) throw Error('Exceeds 16 KiB')
+  function add(entries, directory, theme) {
+    const path = directory + '/' + id + '.json'
+    const json = JSON.stringify(theme, null, directory === 'terminal' ? 2 : 0) + '\n'
+    if (Buffer.byteLength(json) > 16384) throw Error(path + ' exceeds 16 KiB')
+    entries.push({ id, title, path })
     output.set(path, json)
+  }
+  try {
+    add(themes, 'themes', makeTheme(palette, config))
+    add(terminalThemes, 'terminal', makeTerminalTheme(palette))
   } catch (error) {
     throw Error(id + ': ' + error.message)
   }
-  return { id, title, path }
-})
+}
 
+Object.assign(manifest.contributes, { themes, terminalThemes })
 output.set('orca-plugin.json', JSON.stringify(manifest, null, 2) + '\n')
+mkdirSync(new URL('../terminal/', import.meta.url), { recursive: true })
 for (const [path, data] of output) writeFileSync(new URL('../' + path, import.meta.url), data)
-console.log('Generated', variants.length, 'themes')
+console.log('Generated', themes.length, 'app and', terminalThemes.length, 'terminal themes')

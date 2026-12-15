@@ -54,6 +54,41 @@ function readable(original, surfaces, minimum = 4.5) {
   throw Error('No readable color for ' + surfaces.join(', '))
 }
 
+const ansiNames = ['Black', 'Red', 'Green', 'Yellow', 'Blue', 'Magenta', 'Cyan', 'White']
+
+function over(color, background) {
+  if (/^#[\da-f]{8}$/i.test(color)) {
+    return mix(color.slice(0, 7), background, parseInt(color.slice(7), 16) / 255)
+  }
+  rgb(color)
+  return color
+}
+
+export function makeTerminalTheme({ base, colors: c }) {
+  const background = c['terminal.background']
+  const foreground = c['terminal.foreground']
+  // Flatten VS Code's translucent selections over the terminal, as Noctis does.
+  const editorSelection = over(c['editor.selectionBackground'], background)
+  const selectionBackground = contrast(editorSelection, background) >= 1.2
+    ? editorSelection
+    : mix(editorSelection, over(c['selection.background'], background), 0.5)
+  const terminal = {
+    background, foreground,
+    cursor: c['terminalCursor.foreground'],
+    cursorAccent: c['terminalCursor.background'],
+    selectionBackground,
+    selectionForeground: readable(foreground, [selectionBackground])
+  }
+  // Leave room for brighter variants without washing out their text.
+  for (const name of ansiNames) {
+    const key = name.toLowerCase()
+    terminal[key] = readable(c['terminal.ansi' + name], [background], base === 'light' ? 5.7 : 4.5)
+    const brightMin = base === 'dark' && name === 'Black' ? 5.7 : 4.5
+    terminal['bright' + name] = readable(c['terminal.ansiBright' + name], [background], brightMin)
+  }
+  return { schemaVersion: 1, mode: base, terminal }
+}
+
 // Merge foreground and fontStyle per selector, retaining later settings. Orca
 // cannot match descendants. Group equal styles to fit the 16 KiB theme limit.
 function syntaxRules({ syntax, colors }) {
@@ -77,20 +112,22 @@ function syntaxRules({ syntax, colors }) {
   return [...groups.values()]
 }
 
-function chatTokens({ name, colors: c }, config) {
+function chatTokens({ base, name, colors: c }, config) {
   const bg = c['editor.background'], fg = c['editor.foreground']
+  const dark = base === 'dark'
+  const canvas = dark ? mix(fg, bg, 0.05) : bg
   // Orca drops Noctis's low-contrast #e9a149 and uses --chat-code-foreground.
   // Use the rendered ink directly so the app keeps our inline background too.
-  const codeInk = mix(fg, bg, 0.85)
+  const codeInk = dark ? c['textPreformat.foreground'] : mix(fg, bg, 0.85)
   const values = {
-    'user-message': c['list.hoverBackground'],
+    'user-message': dark ? mix(over(c['editor.selectionBackground'], bg), bg, 0.7) : c['list.hoverBackground'],
     'bold-foreground': fg,
     'muted-foreground': c.descriptionForeground,
     'inline-code': c['tab.inactiveBackground'],
     'inline-code-foreground': codeInk,
     'inline-code-border': c['tab.border'],
-    'code-block': c['textCodeBlock.background'],
-    'selection': c['list.inactiveSelectionBackground'],
+    'code-block': dark ? c['terminal.background'] : c['textCodeBlock.background'],
+    'selection': dark ? mix(c['editorCursor.foreground'], bg, 0.27) : c['list.inactiveSelectionBackground'],
     'selection-foreground': fg
   }
   for (const [key, value] of Object.entries(config)) {
@@ -104,8 +141,8 @@ function chatTokens({ name, colors: c }, config) {
   }
   const user = values['user-message'], inline = values['inline-code']
   const pairs = {
-    'bold-foreground': [bg, user],
-    'muted-foreground': [bg, values['code-block']],
+    'bold-foreground': [canvas, user],
+    'muted-foreground': [canvas, values['code-block']],
     'inline-code-foreground': [inline],
     'selection-foreground': [values.selection]
   }
@@ -115,10 +152,10 @@ function chatTokens({ name, colors: c }, config) {
     values[key] = color
   }
   const tokens = Object.fromEntries(Object.entries(values).map(([k, v]) => ['--chat-' + k, v]))
-  const link = noctisLinks[name] ?? readable(plusLinks[name] ?? c['textLink.foreground'],
-    [bg, user, inline, values['code-block']])
+  const link = dark ? c['textLink.foreground'] : noctisLinks[name] ??
+    readable(plusLinks[name] ?? c['textLink.foreground'], [bg, user, inline, values['code-block']])
   const chatLink = mix(link, fg, 0.7)
-  for (const surface of [bg, user, inline, values['code-block']]) {
+  for (const surface of [canvas, user, inline, values['code-block']]) {
     if (contrast(chatLink, surface) < 4.5) throw Error('Chat link needs 4.5:1 contrast on ' + surface)
   }
   tokens['--text-link'] = link
@@ -130,12 +167,15 @@ export function makeTheme(palette, config) {
   const bg = c['editor.background'], fg = c['editor.foreground']
   const sidebar = c['sideBar.background'], bar = c['editorGroupHeader.tabsBackground']
   const lilac = palette.name === 'Noctis Lilac'
+  const dark = base === 'dark'
   const popover = lilac ? '#e7e5f5' : c['menu.background']
-  const accent = lilac ? '#e4e0fd' : c['list.hoverBackground']
-  const primary = mix(c['button.background'], bg, 0.55)
+  const hover = over(c['list.hoverBackground'], bg)
+  const accent = lilac ? '#e4e0fd' : hover
+  const sidebarAccent = dark ? mix(accent, sidebar, 0.65) : mix(accent, '#fff', 0.25)
+  const primary = mix(c['button.background'], dark ? '#fff' : bg, 0.55)
   // Settings renders inactive navigation labels at 80% and group names at 65%.
   // The account dropdown uses the full ink over its normal and hovered surfaces.
-  const navigationInk = readable(fg, [sidebar], 8)
+  const navigationInk = dark ? readable(readable(fg, [sidebar], 9), [accent]) : readable(fg, [sidebar], 8)
   const tokens = {
     '--background': bg,
     '--editor-surface': bg,
@@ -145,7 +185,7 @@ export function makeTheme(palette, config) {
     '--popover': popover,
     '--popover-foreground': navigationInk,
     '--primary': primary,
-    '--primary-foreground': readable(fg, [primary], 5),
+    '--primary-foreground': readable(dark ? bg : fg, [primary], 5),
     '--muted': bg,
     '--muted-foreground': readable(c.descriptionForeground, [bg]),
     '--accent': accent,
@@ -154,21 +194,20 @@ export function makeTheme(palette, config) {
     '--input': c['input.border'],
     '--ring': c['editorCursor.foreground'],
     '--sidebar': sidebar,
-    '--sidebar-foreground': readable(c['sideBar.foreground'], [sidebar]),
-    // In these palettes, a small amount of white makes the highlight blend
-    // into the sidebar. Keep the original accent for Settings and worktrees.
+    '--sidebar-foreground': readable(c['sideBar.foreground'], dark ? [sidebar, sidebarAccent] : [sidebar]),
+    // Keep the original accent for Settings and worktrees.
     ...(!lilac && {
-      '--sidebar-accent': mix(accent, '#fff', 0.25),
+      '--sidebar-accent': sidebarAccent,
       '--worktree-sidebar-accent': accent
     }),
     '--worktree-sidebar-foreground': navigationInk,
     '--host-badge': c['badge.background'],
     '--host-badge-foreground': readable(c['badge.foreground'], [c['badge.background']]),
     '--tab-bar': sidebar,
-    '--tab-active': c['list.hoverBackground'],
-    '--tab-active-foreground': '#26282b',
+    '--tab-active': hover,
+    '--tab-active-foreground': dark ? '#f5f5f6' : '#26282b',
     '--tab-inactive': sidebar,
-    '--tab-inactive-foreground': '#4b4e53',
+    '--tab-inactive-foreground': dark ? '#c7cace' : '#4b4e53',
     '--split-divider': c['editorGroup.border'],
     '--diff-added': c['gitDecoration.addedResourceForeground'],
     '--diff-removed': c['gitDecoration.deletedResourceForeground'],

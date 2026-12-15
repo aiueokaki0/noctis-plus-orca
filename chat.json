@@ -10,6 +10,17 @@
     "selection": null,
     "selection-foreground": null
   },
+  "dark": {
+    "user-message": null,
+    "bold-foreground": null,
+    "muted-foreground": null,
+    "inline-code": null,
+    "inline-code-foreground": null,
+    "inline-code-border": null,
+    "code-block": null,
+    "selection": null,
+    "selection-foreground": null
+  },
   "overrides": {
     "lilac": { "user-message": "#E4E0FD" },
     "lux": { "user-message": "#F6EDDA" },
