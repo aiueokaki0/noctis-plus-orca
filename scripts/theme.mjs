@@ -2,11 +2,24 @@ import { readFileSync } from 'node:fs'
 
 export const read = path => JSON.parse(readFileSync(new URL('../' + path, import.meta.url), 'utf8'))
 const scopes = read('palettes/scopes.json')
+// --text-link in brezinben.noctis 1.0.0 (Orca community mirror cc62c015).
+const noctisLinks = {
+  'Noctis Lilac': '#007989',
+  'Noctis Lux': '#007d8d',
+  'Noctis Hibernus': '#007b8b'
+}
 
 function rgb(hex) {
   if (!/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(hex)) throw Error('Expected an opaque hex color: ' + hex)
   const value = hex.length === 4 ? hex.slice(1).replace(/./g, '$&$&') : hex.slice(1)
   return value.match(/../g).map(x => parseInt(x, 16))
+}
+
+// Orca's native chat uses color-mix(in srgb, ...) for links and code.
+export function mix(a, b, weight) {
+  const other = rgb(b)
+  return '#' + rgb(a).map((x, i) => Math.round(x * weight + other[i] * (1 - weight))
+    .toString(16).padStart(2, '0')).join('')
 }
 
 function luminance(hex) {
@@ -58,14 +71,17 @@ function syntaxRules({ syntax, colors }) {
   return [...groups.values()]
 }
 
-function chatTokens(c, config) {
+function chatTokens({ name, colors: c }, config) {
   const bg = c['editor.background'], fg = c['editor.foreground']
+  // Orca drops Noctis's low-contrast #e9a149 and uses --chat-code-foreground.
+  // Use the rendered ink directly so the app keeps our inline background too.
+  const codeInk = mix(fg, bg, 0.85)
   const values = {
     'user-message': c['list.hoverBackground'],
     'bold-foreground': fg,
     'muted-foreground': c.descriptionForeground,
     'inline-code': c['tab.inactiveBackground'],
-    'inline-code-foreground': c['textPreformat.foreground'],
+    'inline-code-foreground': codeInk,
     'inline-code-border': c['tab.border'],
     'code-block': c['textCodeBlock.background'],
     'selection': c['list.inactiveSelectionBackground'],
@@ -93,7 +109,12 @@ function chatTokens(c, config) {
     values[key] = color
   }
   const tokens = Object.fromEntries(Object.entries(values).map(([k, v]) => ['--chat-' + k, v]))
-  tokens['--text-link'] = readable(c['textLink.foreground'], [bg, user, inline, values['code-block']])
+  const link = noctisLinks[name] ?? readable(c['textLink.foreground'], [bg, user, inline, values['code-block']])
+  const chatLink = mix(link, fg, 0.7)
+  for (const surface of [bg, user, inline, values['code-block']]) {
+    if (contrast(chatLink, surface) < 4.5) throw Error('Chat link needs 4.5:1 contrast on ' + surface)
+  }
+  tokens['--text-link'] = link
   return tokens
 }
 
@@ -101,38 +122,44 @@ export function makeTheme(palette, config) {
   const { base, colors: c } = palette
   const bg = c['editor.background'], fg = c['editor.foreground']
   const sidebar = c['sideBar.background'], bar = c['editorGroupHeader.tabsBackground']
+  const strip = c['tab.activeBackground']
+  const lilac = palette.name === 'Noctis Lilac'
+  const popover = lilac ? '#f6f5fc' : c['menu.background']
+  const primary = mix(c['button.background'], bg, 0.55)
   const tokens = {
     '--background': bg,
     '--editor-surface': bg,
     '--foreground': fg,
     '--editor-selection': c['editor.selectionBackground'],
     '--card': bar,
-    '--popover': c['menu.background'],
-    '--popover-foreground': readable(c['menu.foreground'], [c['menu.background']]),
-    '--primary': c['button.background'],
-    '--primary-foreground': readable(c['button.foreground'], [c['button.background']]),
+    '--popover': popover,
+    '--popover-foreground': readable(c['menu.foreground'], [popover]),
+    '--primary': primary,
+    '--primary-foreground': readable(fg, [primary], 5),
     '--muted': bg,
     '--muted-foreground': readable(c.descriptionForeground, [bg]),
-    '--accent': c['list.hoverBackground'],
+    '--accent': lilac ? '#e4e0fd' : c['list.hoverBackground'],
     '--accent-foreground': c['list.hoverForeground'],
     '--border': c['panel.border'],
     '--input': c['input.border'],
     '--ring': c['editorCursor.foreground'],
     '--sidebar': sidebar,
     '--sidebar-foreground': readable(c['sideBar.foreground'], [sidebar]),
+    // Settings renders inactive navigation labels at 80% and group names at 65%.
+    '--worktree-sidebar-foreground': readable(fg, [sidebar], 8),
     '--host-badge': c['badge.background'],
     '--host-badge-foreground': readable(c['badge.foreground'], [c['badge.background']]),
-    '--tab-bar': bar,
-    '--tab-active': c['tab.activeBackground'],
-    '--tab-active-foreground': readable(c['tab.activeForeground'], [c['tab.activeBackground'], bar]),
-    '--tab-inactive': c['tab.inactiveBackground'],
-    '--tab-inactive-foreground': readable(c['tab.inactiveForeground'], [c['tab.inactiveBackground']]),
+    '--tab-bar': strip,
+    '--tab-active': bar,
+    '--tab-active-foreground': '#26282b',
+    '--tab-inactive': strip,
+    '--tab-inactive-foreground': '#4b4e53',
     '--split-divider': c['editorGroup.border'],
     '--diff-added': c['gitDecoration.addedResourceForeground'],
     '--diff-removed': c['gitDecoration.deletedResourceForeground'],
     '--diff-added-emphasis': c['diffEditor.insertedTextBackground'],
     '--diff-removed-emphasis': c['diffEditor.removedTextBackground'],
-    ...chatTokens(c, config)
+    ...chatTokens(palette, config)
   }
   for (const kind of ['added', 'modified', 'deleted', 'untracked', 'ignored']) {
     const color = c['gitDecoration.' + kind + 'ResourceForeground']

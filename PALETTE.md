@@ -12,26 +12,51 @@
 | editor.foreground | --foreground, --chat-bold-foreground | #0c006b |
 | editor.selectionBackground | --editor-selection | #b4adeb77 |
 | editorCursor.foreground | --ring | #5c49e9 |
-| editorGroupHeader.tabsBackground | --card, --tab-bar | #e2dff6 |
-| tab.activeBackground, tab.inactiveBackground | --tab-active, --tab-inactive | #f2f1f8, #e2dff6 |
+| editorGroupHeader.tabsBackground | --card, --tab-active | #e2dff6 |
+| tab.activeBackground | --tab-bar, --tab-inactive | #f2f1f8 |
+| タブ名（選択中、未選択） | --tab-active-foreground, --tab-inactive-foreground | #26282b, #4b4e53 |
 | sideBar.background | --sidebar | #edecf8 |
-| menu.background | --popover | #dedbf5 |
-| button.background | --primary | #8e80ff |
-| list.hoverBackground | --accent | #d2ccff |
+| editor.foreground から調整 | --worktree-sidebar-foreground | #0c006b |
+| menu.background（Lilac のみ変更） | --popover | #f6f5fc |
+| button.background 55% と editor.background 45% | --primary | #bbb3fc |
+| list.hoverBackground（Lilac のみ変更） | --accent | #e4e0fd |
 | panel.border, input.border | --border, --input | #aea4f4, #dedbf5 |
 | editorGroup.border | --split-divider | #d4d0f1 |
 | badge.background | --host-badge | #7060eb |
 | gitDecoration.*ResourceForeground | --git-decoration-*, --diff-added, --diff-removed | 追加 #009456、削除 #ff4000 |
 | diffEditor.*TextBackground | --diff-added-emphasis, --diff-removed-emphasis | #14b83230, #BB1F0522 |
-| textLink.foreground | --text-link | #00c6e0 → #006b79 |
+| Noctis for Orca または textLink.foreground | --text-link | #007989 |
 | Noctis Lilac Chat の送信背景 | --chat-user-message | #DCD9FC |
 | descriptionForeground | --chat-muted-foreground | #908ea4 → #6c6a7b |
 | tab.inactiveBackground, tab.border | --chat-inline-code, --chat-inline-code-border | #e2dff6, #b5adeb |
-| textPreformat.foreground | --chat-inline-code-foreground | #e9a149 → #855c2a |
+| Orca のコード文字色から調整 | --chat-inline-code-foreground | #2f2480 |
 | textCodeBlock.background | --chat-code-block | #edecf8 |
 | list.inactiveSelectionBackground, editor.foreground | --chat-selection, --chat-selection-foreground | #d7d3f3, #0c006b |
 
 `--chat-*` は [chat.json](chat.json) の指定を優先します。送信背景を `null` にすると `list.hoverBackground` に戻ります。無視されたファイルの Git 装飾は半透明の原色の RGB 部分を使い、サイドバーとのコントラストを調整します。
+
+## チャットとアプリの表示色
+
+Orca 1.4.310 でアプリの配色に合わせた通常のチャットを想定しています。リンクの列は順にテーマの指定値と、チャットがその色を70%、本文色を30%使って描く色の計算値です。コードを含むリンクではリンク色が優先されます。
+
+| テーマ | 送信背景 | リンク指定 | チャットリンク | インラインコード文字 | 送信可能時のボタン |
+|---|---|---|---|---|---|
+| Lilac | #DCD9FC | #007989 | #045580 | #2f2480 | #bbb3fc |
+| Lux | #F5E6C7 | #007d8d | #007180 | #266e76 | #72c4be |
+| Hibernus | #D2EBF0 | #007b8b | #00707e | #256e77 | #6ec3c3 |
+| Rose | #F6DCE7 | #a74267 | #954564 | #7b616e | #e5a3bd |
+| Verdant | #D4EADB | #337257 | #346a53 | #516e60 | #8dc5a9 |
+| Amber | #F6E1BB | #815a25 | #7b592a | #716046 | #dbb789 |
+| Slate | #D7E4EC | #506571 | #4a5e6a | #56656e | #aabac4 |
+| Coral | #F9DBCF | #93533e | #8a513f | #7d5c53 | #eaac9a |
+| Teal | #C5E9E5 | #226f69 | #226862 | #406c68 | #83c1be |
+| Copper | #ECD8C7 | #7c5941 | #72543f | #6e5d53 | #c2a893 |
+
+Lilac、Lux、Hibernus はインストール済みの [Noctis for Orca](https://github.com/Brezinben/orca-noctis) 1.0.0（`brezinben.noctis`、ミラーのコミット `cc62c015`）のリンク指定を使います。原版のインラインコードの指定は3色とも `#e9a149` です。Orca は背景とのコントラストが4.5対1に満たない指定を外し、本文色85%と背景色15%を混ぜて表示します。Plus ではこの表示色を直接指定してコードの背景を維持します。残る7色は各パレットのリンクと同じ方法で混ぜたコード文字色を使い、必要に応じて濃くします。
+
+設定の未選択項目と見出しは `--worktree-sidebar-foreground` をそれぞれ80%、65%の濃さで描くため、元の文字色をサイドバー背景に対して8対1以上に調整します。Lilac のメニューは原版の通常色 `#dedbf5`、選択色 `#d2ccff` より淡くしました。`--popover` はダイアログにも、`--accent` は項目のホバーにも反映されます。
+
+チャットの送信可能時は通常の主要ボタンと `--primary` と `--primary-foreground` を共有します。矢印は背景と5対1以上になるようにしています。無効時は Orca が本文色を不透明度12%で背景に重ね、矢印には `--muted-foreground` を使います。
 
 ## 構文
 

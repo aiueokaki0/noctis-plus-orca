@@ -1,6 +1,6 @@
 # Noctis Plus for Orca
 
-VS Code の [Noctis](https://github.com/liviuschera/noctis) と [Noctis Light Plus](https://github.com/aiueokaki0/noctis-light-plus) をもとにした Orca のライトテーマ集です。送信メッセージの背景は全色で **`#DCD9FC`**。Noctis Lilac Chat と同じ色です。
+VS Code の [Noctis](https://github.com/liviuschera/noctis) と [Noctis Light Plus](https://github.com/aiueokaki0/noctis-light-plus) をもとにした Orca のライトテーマ集です。送信メッセージの背景はテーマごとに異なります。Lilac は Noctis Lilac Chat と同じ **`#DCD9FC`** です。
 
 | Orca での表示名 | 元の配色 | 背景 | 本文 | コードブロック |
 |---|---|---|---|---|
@@ -33,11 +33,11 @@ orca plugin install "$PWD" --json
 
 ## チャットの色を変える
 
-[chat.json](chat.json) の `light` に全色の共通設定、`overrides` に色ごとの設定を書きます。値は `#RRGGBB`、`null` は元パレットからの自動設定です。Rose の送信背景だけを淡いピンクにする場合は、`overrides` を次のオブジェクトに置き換えます。
+[chat.json](chat.json) の `light` に全色の共通設定、`overrides` に色ごとの設定を書きます。値は `#RRGGBB`、`null` は元パレットからの自動設定です。Rose の送信背景だけを変える場合は、`overrides.rose` の値を次のように変更します。
 
 ```json
 {
-  "rose": { "user-message": "#F5DBE7" }
+  "user-message": "#F5DBE7"
 }
 ```
 
@@ -56,11 +56,11 @@ orca plugin install "$PWD" --json
 npm run build && orca plugin test . --json && orca plugin check . --json && orca plugin install "$PWD" --json
 ```
 
-返信の通常本文と背景はアプリの `--foreground` と `--background` を共有します。チャット専用の設定で変更できる範囲は [Orca のトークン一覧](https://github.com/stablyai/orca/blob/main/docs/reference/plugin-theme-tokens.md) に対応します。
+返信の通常本文と背景はアプリの `--foreground` と `--background` を共有します。送信可能なボタンは通常の主要ボタンと、設定の項目名はワークツリーのサイドバーと色を共有します。上部のタブは選択中の背景にテーマ色を使い、通常のタイトルは濃いグレーで表示します。Git の状態表示には個別の色が付きます。詳しくは[配色一覧と変換方法](PALETTE.md)を参照してください。
 
 ## 元に戻す
 
-- 送信背景だけを戻す場合は、`light.user-message` を `#DCD9FC` に戻し、対象色の `user-message` の上書きを外して、再生成・再インストールします。
+- 以前の共通の送信背景に戻す場合は、`light.user-message` に `#DCD9FC` を指定し、対象色の `user-message` の上書きを外して、再生成・再インストールします。
 - この Mac で適用前の状態に戻すには、「設定」→「外観」→「ライトテーマ」で **Noctis Lilac** を選択します。従来の送信背景付きの **Noctis Lilac Chat** も別に残ります。ダークとターミナルの設定はそのままにします。
 - テーマ集自体を外す場合は、先に他のライトテーマに切り替えてから `orca plugin uninstall local.noctis-plus-orca --json` を実行します。元のテーマ集とこの Git リポジトリは残ります。
 

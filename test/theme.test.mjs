@@ -1,13 +1,19 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { statSync } from 'node:fs'
-import { read, makeTheme, contrast } from '../scripts/theme.mjs'
+import { read, makeTheme, contrast, mix } from '../scripts/theme.mjs'
 
 const manifest = read('orca-plugin.json')
 const scopes = read('palettes/scopes.json')
 const chat = read('chat.json')
 const variants = manifest.contributes.themes
 const simple = new Set(Object.values(scopes).flat().filter(x => !/\s/.test(x)))
+const noctisChat = {
+  // brezinben.noctis 1.0.0: link token, native link, native inline code.
+  lilac: ['#007989', '#045580', '#2f2480'],
+  lux: ['#007d8d', '#007180', '#266e76'],
+  hibernus: ['#007b8b', '#00707e', '#256e77']
+}
 
 test('content only, with three Noctis and seven Light Plus themes', () => {
   assert.equal(manifest.execution, 'data')
@@ -31,8 +37,9 @@ for (const { id, path } of variants) {
     for (const [token, original] of Object.entries({
       background: 'editor.background', foreground: 'editor.foreground',
       'editor-surface': 'editor.background', sidebar: 'sideBar.background',
-      'tab-active': 'tab.activeBackground', 'tab-inactive': 'tab.inactiveBackground',
-      primary: 'button.background', 'editor-selection': 'editor.selectionBackground'
+      'tab-active': 'editorGroupHeader.tabsBackground', 'tab-inactive': 'tab.activeBackground',
+      'tab-bar': 'tab.activeBackground', card: 'editorGroupHeader.tabsBackground',
+      'editor-selection': 'editor.selectionBackground'
     })) assert.equal(t['--' + token], palette.colors[original])
     for (const [token, color] of Object.entries(config)) {
       if (color != null) assert.equal(t['--chat-' + token], color)
@@ -46,8 +53,40 @@ for (const { id, path } of variants) {
       'muted', 'popover', 'chat-inline-code', 'chat-selection']) check(surface + '-foreground', surface)
     for (const surface of ['background', 'chat-user-message']) check('chat-bold-foreground', surface)
     for (const surface of ['background', 'chat-code-block']) check('chat-muted-foreground', surface)
-    for (const surface of ['background', 'chat-user-message', 'chat-inline-code']) check('text-link', surface)
+    check('text-link', 'editor-surface')
+    const chatLink = mix(t['--text-link'], t['--foreground'], 0.7)
+    for (const surface of ['background', 'chat-user-message', 'chat-inline-code', 'chat-code-block']) {
+      assert.ok(contrast(chatLink, t['--' + surface]) >= 4.5, 'chat link / ' + surface)
+    }
+    if (noctisChat[id]) {
+      assert.deepEqual([t['--text-link'], chatLink, t['--chat-inline-code-foreground']], noctisChat[id])
+    }
     for (const key of Object.keys(t).filter(k => k.startsWith('--git-decoration-'))) check(key.slice(2), 'sidebar', 3)
+  })
+
+  test(id + ': sidebar labels, menu surfaces and enabled send button', () => {
+    const c = palette.colors
+    const sidebar = t['--sidebar'], ink = t['--worktree-sidebar-foreground']
+    assert.ok(contrast(mix(ink, sidebar, 0.8), sidebar) >= 4.5)
+    assert.ok(contrast(mix(ink, sidebar, 0.65), sidebar) >= 3)
+    assert.ok(contrast(ink, sidebar) > contrast(t['--sidebar-foreground'], sidebar))
+    assert.equal(t['--popover'], id === 'lilac' ? '#f6f5fc' : c['menu.background'])
+    assert.equal(t['--accent'], id === 'lilac' ? '#e4e0fd' : c['list.hoverBackground'])
+    assert.ok(contrast(t['--foreground'], t['--popover']) >= 4.5)
+    const disabled = mix(t['--foreground'], t['--background'], 0.12)
+    assert.ok(contrast(t['--primary'], '#fff') < contrast(c['button.background'], '#fff'))
+    assert.ok(contrast(t['--primary'], disabled) >= 1.25)
+    assert.ok(contrast(t['--primary-foreground'], t['--primary']) >= 5)
+  })
+
+  test(id + ': neutral tab titles remain legible when selected, inactive or hovered', () => {
+    const active = t['--tab-active-foreground'], inactive = t['--tab-inactive-foreground']
+    assert.equal(active, '#26282b')
+    assert.equal(inactive, '#4b4e53')
+    for (const surface of [t['--tab-active'], t['--tab-inactive'], t['--tab-bar']]) {
+      assert.ok(contrast(active, surface) > contrast(inactive, surface))
+      assert.ok(contrast(inactive, surface) >= 4.5)
+    }
   })
 
   test(id + ': all simple selectors retain style and legible source colors', () => {
@@ -75,6 +114,12 @@ for (const { id, path } of variants) {
   })
 }
 
+test('each outgoing message has its own tint, retaining the Lilac chat color', () => {
+  const colors = variants.map(v => read(v.path).tokens['--chat-user-message'])
+  assert.equal(colors[0], '#DCD9FC')
+  assert.equal(new Set(colors).size, variants.length)
+})
+
 test('chat overrides leave syntax and the source palette intact', () => {
   const palette = read('palettes/lilac.json')
   const original = structuredClone(palette)
@@ -86,6 +131,9 @@ test('chat overrides leave syntax and the source palette intact', () => {
   assert.deepEqual(custom.tokenColors, theme.tokenColors)
   assert.deepEqual(palette, original)
   assert.throws(() => makeTheme(palette, { 'user-message': '#000000' }), /4.5:1/)
+  assert.throws(() => makeTheme(palette, { 'user-message': '#ababab' }), /Chat link needs/)
+  assert.throws(() => makeTheme(palette, { 'inline-code-foreground': '#e9a149' }), /4.5:1/)
+  assert.equal(makeTheme(palette, { 'inline-code-foreground': '#203060' }).tokens['--chat-inline-code-foreground'], '#203060')
   assert.throws(() => makeTheme(palette, { 'user-message': 'var(--primary)' }), /hex/)
   assert.throws(() => makeTheme(palette, { message: '#abcdef' }), /Unknown chat/)
 })
