@@ -23,14 +23,14 @@
   },
   "overrides": {
     "lilac": { "user-message": "#E4E0FD" },
-    "lux": { "user-message": "#F6EDDA" },
-    "hibernus": { "user-message": "#D6F1F5" },
-    "rose": { "user-message": "#FAE4EC" },
-    "verdant": { "user-message": "#DBF1E3" },
-    "amber": { "user-message": "#F8E7C8" },
-    "slate": { "user-message": "#DFEAF0" },
-    "coral": { "user-message": "#FEE5DC" },
-    "teal": { "user-message": "#CFEEEA" },
-    "copper": { "user-message": "#F1DFCF" }
+    "lux": { "user-message": "#F6EDDA", "selection": "#c5e2e5" },
+    "hibernus": { "user-message": "#D6F1F5", "selection": "#b4e2e9" },
+    "rose": { "user-message": "#FAE4EC", "selection": "#efd5df" },
+    "verdant": { "user-message": "#DBF1E3", "selection": "#c4e3cb" },
+    "amber": { "user-message": "#F8E7C8", "selection": "#e6d0ab" },
+    "slate": { "user-message": "#DFEAF0", "selection": "#c2d7e0" },
+    "coral": { "user-message": "#FEE5DC", "selection": "#eecfc2" },
+    "teal": { "user-message": "#CFEEEA", "selection": "#bcdeda" },
+    "copper": { "user-message": "#F1DFCF", "selection": "#e5cbb7" }
   }
 }

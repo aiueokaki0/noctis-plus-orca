@@ -14,6 +14,19 @@ const plusLinks = {
   'Noctis Verdant': '#337257',
   'Noctis Teal': '#226f69'
 }
+// Match Lilac's distances from the sidebar, except for Lux's cyan-on-cream palette.
+// Lux keeps its original list.hoverBackground for the active tab.
+const lightHighlights = {
+  'Noctis Lux':      { row: '#d7eff5' },
+  'Noctis Hibernus': { tab: '#b2daf3', row: '#d5e9f6' },
+  'Noctis Rose':     { tab: '#fdc4da', row: '#fedde9' },
+  'Noctis Verdant':  { tab: '#b6e0c6', row: '#d5eede' },
+  'Noctis Amber':    { tab: '#ebcf9b', row: '#f4e2c2' },
+  'Noctis Slate':    { tab: '#bdd7e5', row: '#d8e8f1' },
+  'Noctis Coral':    { tab: '#ffc5b1', row: '#ffddd1' },
+  'Noctis Teal':     { tab: '#ace0da', row: '#cfeeea' },
+  'Noctis Copper':   { tab: '#f3c69f', row: '#f5dcc7' }
+}
 
 function rgb(hex) {
   if (!/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(hex)) throw Error('Expected an opaque hex color: ' + hex)
@@ -171,7 +184,8 @@ export function makeTheme(palette, config) {
   const popover = lilac ? '#e7e5f5' : c['menu.background']
   const hover = over(c['list.hoverBackground'], bg)
   const accent = lilac ? '#e4e0fd' : hover
-  const sidebarAccent = dark ? mix(accent, sidebar, 0.65) : mix(accent, '#fff', 0.25)
+  const highlight = lightHighlights[palette.name]
+  const sidebarAccent = dark ? mix(accent, sidebar, 0.65) : highlight?.row ?? accent
   const primary = mix(c['button.background'], dark ? '#fff' : bg, 0.55)
   // Settings renders inactive navigation labels at 80% and group names at 65%.
   // The account dropdown uses the full ink over its normal and hovered surfaces.
@@ -204,7 +218,7 @@ export function makeTheme(palette, config) {
     '--host-badge': c['badge.background'],
     '--host-badge-foreground': readable(c['badge.foreground'], [c['badge.background']]),
     '--tab-bar': sidebar,
-    '--tab-active': hover,
+    '--tab-active': highlight?.tab ?? hover,
     '--tab-active-foreground': dark ? '#f5f5f6' : '#26282b',
     '--tab-inactive': sidebar,
     '--tab-inactive-foreground': dark ? '#c7cace' : '#4b4e53',

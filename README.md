@@ -6,13 +6,13 @@ Noctis+ adds 10 light and 8 dark themes to Orca. Each app theme has a matching t
 
 ## Installation
 
-With Orca 1.4.310 or later running, use the Orca CLI to install [v1.0.2](https://github.com/aiueokaki0/noctis-plus-orca/releases/tag/v1.0.2) from GitHub.
+With Orca 1.4.310 or later running, use the Orca CLI to install [v1.0.3](https://github.com/aiueokaki0/noctis-plus-orca/releases/tag/v1.0.3) from GitHub.
 
 ```sh
-orca plugin install aiueokaki0/noctis-plus-orca@v1.0.2
+orca plugin install aiueokaki0/noctis-plus-orca@v1.0.3
 ```
 
-Omit `@v1.0.2` to install the latest release.
+Omit `@v1.0.3` to install the latest release.
 
 ## Choosing a theme
 

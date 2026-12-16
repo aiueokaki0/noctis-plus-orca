@@ -2,7 +2,7 @@
   "manifestVersion": 2,
   "id": "noctis-plus-orca",
   "name": "Noctis+ for Orca",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Noctis+ brings 10 light and 8 dark themes to Orca, each with a matching terminal theme.",
   "cover": {
     "path": "images/noctis-plus-light-cover.jpg",

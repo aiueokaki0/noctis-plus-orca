@@ -13,7 +13,7 @@
 | editor.selectionBackground | --editor-selection | #b4adeb77 |
 | editorCursor.foreground | --ring | #5c49e9 |
 | editorGroupHeader.tabsBackground | --card | #e2dff6 |
-| list.hoverBackground | --tab-active | #d2ccff |
+| list.hoverBackground（Lilac、Lux 以外のライト8色は下記の調整色） | --tab-active | #d2ccff |
 | sideBar.background | --tab-bar, --tab-inactive | #edecf8 |
 | タブ名（選択中、未選択） | --tab-active-foreground, --tab-inactive-foreground | #26282b, #4b4e53 |
 | sideBar.background | --sidebar | #edecf8 |
@@ -32,7 +32,7 @@
 | tab.inactiveBackground, tab.border | --chat-inline-code, --chat-inline-code-border | #e2dff6, #b5adeb |
 | Orca のコード文字色から調整 | --chat-inline-code-foreground | #2f2480 |
 | textCodeBlock.background | --chat-code-block | #edecf8 |
-| list.inactiveSelectionBackground, editor.foreground | --chat-selection, --chat-selection-foreground | #d7d3f3, #0c006b |
+| list.inactiveSelectionBackground（ライト9色は chat.json）、editor.foreground | --chat-selection, --chat-selection-foreground | #d7d3f3, #0c006b |
 
 `--chat-*` は [chat.json](chat.json) の指定を優先します。送信背景を `null` にすると、ライトは `list.hoverBackground`、ダークは下記の選択色を使った既定値になります。無視されたファイルの Git 装飾は半透明の原色の RGB 部分を使い、サイドバーとのコントラストを調整します。
 
@@ -69,11 +69,21 @@ Lilac、Lux、Hibernus はインストール済みの [Noctis for Orca](https://
 
 左下のアカウントメニューを開いたときの「設定」などの項目名には、左カラムと同じ元の文字色を使います。Orca のメニューは通常時にそのままの濃さで描き、ホバー時は背景に黒を8%重ねます。同じ `--popover-foreground` を使う他のポップアップでも通常文字が濃くなります。無効時の不透明度40%と警告色は Orca の指定を維持します。
 
+## ライトの文字選択
+
+Orca 1.4.311 のアプリ配色では、チャット本文の `::selection` が `--chat-selection` を使います。ここには不透明色を指定しているため、本文やインラインコードの上でも同じ色になります。リンク色を30%混ぜるライトの既定処理は、選択色が未指定のときに働きます。チャットを独自のターミナル配色に合わせると、アプリ側の指定が外れることがあります。
+
+Lilac の選択色 `#d7d3f3` は本文背景、インラインコード背景、送信背景に対して順に 1.290、1.112、1.130 のコントラスト比です。他の9色は `list.inactiveSelectionBackground` の色相を保ち、3つの背景それぞれで Lilac 以上の明暗差と色差が出るように [chat.json](chat.json) の `selection` を調整しました。コード背景が濃いテーマでは、その分だけ本文背景との明暗差が大きくなります。選択した文字と選択背景の比は全色で 4.5 以上です。
+
 ## 選択中のタブと左カラム
 
-全18テーマで、タブバーと未選択タブは左カラムと同じ背景色です。選択中のタブには元の `list.hoverBackground` を使います。Lilac は選択タブが `#d2ccff`、左の Bot チャットの選択行はメニューと同じ `#e4e0fd` です。
+全18テーマで、タブバーと未選択タブは左カラムと同じ背景色です。Orca 1.4.311 の標準の左カラムでは、Bot チャットの選択行とホバーに `--sidebar-accent` がそのまま使われます。ワークスペース内でフォーカスがあるエージェント行には、その色88%と `--sidebar-foreground` 12%を sRGB で混ぜます。フォーカスがあるタブグループの選択タブには `--tab-active` がそのまま使われます。
 
-ライトの他の9色は 0.2.5 で Bot チャットの選択行に使っていた色を選択タブに移し、その色25%と白75%を混ぜた淡い色を `--sidebar-accent` に指定します。Orca はこの色を Bot チャットのホバーや一部のサイドバー操作にも使います。メニューの `--accent` は維持し、設定とワークツリーが参照する `--worktree-sidebar-accent` にも従来の色を明示します。
+Lilac は明るい順に左カラム `#edecf8`、Bot 選択行 `#e4e0fd`（`--accent` を継承）、フォーカス行 `#d6d2ee`、選択タブ `#d2ccff` です。Lilac、Lux 以外のライト8色は [lightHighlights](scripts/theme.mjs) にタブと Bot 行の色を個別に指定し、`list.hoverBackground` の色相を保ちながら Lilac の明暗差と色差に合わせました。メニューの `--accent`、設定やワークツリーの `--worktree-sidebar-accent` は従来のままです。
+
+Lux はクリーム色の左カラム `#f9f1e1` と、v1.0.2 のシアンの選択タブ `#d2f3f9`（`list.hoverBackground`）を使います。Bot 選択行は `#d7eff5` です。フォーカス行は Orca がこの色に `--sidebar-foreground`（`#726e63`）を12%混ぜた `#cbe0e3` になります。本文とインラインコードの文字選択には、v1.0.3 から `#c5e2e5` を使います。
+
+[ライトのテスト](test/light-selections.test.mjs) は、Lux の上記の色を個別に確認します。他のライトテーマは、左カラムから各選択色までと Bot 行からタブまでのコントラスト比が Lilac と 0.015 未満の差に収まり、OKLab の色差（100倍）のずれが 0.7 未満であることを確かめます。これらのテーマのタブと Bot 行、および全ライトテーマの文字選択は、OKLCH で元の色から3度未満の色相のずれを許容しています。
 
 チャットの送信可能時は通常の主要ボタンと `--primary` と `--primary-foreground` を共有します。矢印は背景と5対1以上になるようにしています。無効時は Orca が本文色を不透明度12%で背景に重ね、矢印には `--muted-foreground` を使います。
 
